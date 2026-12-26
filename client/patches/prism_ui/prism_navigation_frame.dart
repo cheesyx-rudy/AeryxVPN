@@ -2,7 +2,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/prism_glyphs.dart';
+import 'package:fl_clash/ui/icons/app_glyphs.dart';
 import 'package:fl_clash/widgets/inherited.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,12 +16,12 @@ class PrismNavigationFrame extends ConsumerWidget {
   final Widget child;
 
   prism.Glyph _glyph(PageLabel label) => switch (label) {
-    PageLabel.dashboard => PrismAppGlyphs.dashboard,
-    PageLabel.profiles => PrismAppGlyphs.profiles,
-    PageLabel.rules => PrismAppGlyphs.rules,
-    PageLabel.logs => PrismAppGlyphs.logs,
-    PageLabel.tools => PrismAppGlyphs.tools,
-    PageLabel.proxies => PrismAppGlyphs.dashboard,
+    PageLabel.dashboard => AppGlyphs.dashboard,
+    PageLabel.profiles => AppGlyphs.profiles,
+    PageLabel.rules => AppGlyphs.rules,
+    PageLabel.logs => AppGlyphs.logs,
+    PageLabel.tools => AppGlyphs.tools,
+    PageLabel.proxies => AppGlyphs.dashboard,
   };
 
   @override
@@ -111,12 +111,12 @@ class _MobileNavigationFrame extends StatelessWidget {
   final Widget child;
 
   prism.Glyph _glyph(PageLabel label) => switch (label) {
-    PageLabel.dashboard => PrismAppGlyphs.dashboard,
-    PageLabel.profiles => PrismAppGlyphs.profiles,
-    PageLabel.rules => PrismAppGlyphs.rules,
-    PageLabel.logs => PrismAppGlyphs.logs,
-    PageLabel.tools => PrismAppGlyphs.tools,
-    PageLabel.proxies => PrismAppGlyphs.dashboard,
+    PageLabel.dashboard => AppGlyphs.dashboard,
+    PageLabel.profiles => AppGlyphs.profiles,
+    PageLabel.rules => AppGlyphs.rules,
+    PageLabel.logs => AppGlyphs.logs,
+    PageLabel.tools => AppGlyphs.tools,
+    PageLabel.proxies => AppGlyphs.dashboard,
   };
 
   @override
