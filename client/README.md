@@ -22,3 +22,5 @@ The importer in `client/patches/apply_xray_json_support.py` accepts AeryxVPN's a
 ## Signing
 
 No private release keystore is committed. Unless repository signing secrets are configured, the package uses the fork's development signing fallback and its `.dev` application ID. The display name, Android launcher label and notification title are **FLCXRAP**; the package/application ID remain stable for compatibility.
+
+The Prism UI library is pinned to the exact submodule commit referenced by the original FlClash source (`db66611e073b940f2385406e3372be8747380c93`) to keep its UI API in sync.

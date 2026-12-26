@@ -94,7 +94,7 @@ def main() -> None:
             anchor + "  prism_ui:\n"
             "    git:\n"
             "      url: https://github.com/chen08209/prism_ui.git\n"
-            "      ref: cae9a43572bddb9b20b9350ef7fde3f434a758c7\n",
+            "      ref: db66611e073b940f2385406e3372be8747380c93\n",
             1,
         )
         pubspec_path.write_text(pubspec, encoding="utf-8")

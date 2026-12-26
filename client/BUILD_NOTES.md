@@ -2,6 +2,7 @@
 
 - App source: `wyusgw/FlClash`, pinned under `client/XrayReference`.
 - Original UI reference: `concord-net/FlClash`, pinned under `client/FlClash`.
+- Prism UI dependency: `chen08209/prism_ui` at original submodule commit `db66611e073b940f2385406e3372be8747380c93`.
 - Xray engine: `wyusgw/Xray-core` commit `15c042d1290db2efdb4d10d4eea57fb62798c448`.
 - Android target: ARM64.
 - Importer overlay: `client/patches/apply_xray_json_support.py`.
