@@ -1,4 +1,4 @@
-name: Build AeryxVPN FlClash Xray
+name: Build FLCXRAP Android
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  FLUTTER_VERSION: "3.47.4"
+  FLUTTER_VERSION: "3.50.4"
   GO_VERSION: "1.27.1"
   NDK_VERSION: "r28c"
   XRAY_CORE_COMMIT: "15c042d1290db2efdb4d10d4eea57fb62798c448"
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git submodule update --init client/XrayReference
+          git submodule update --init client/FlClash client/XrayReference
           git -C client/XrayReference submodule sync --recursive
           git -C client/XrayReference submodule update --init core/Xray-core
           git -C client/XrayReference/core/Xray-core checkout "$XRAY_CORE_COMMIT"
@@ -101,9 +101,13 @@ jobs:
         working-directory: client/XrayReference
         run: python3 ../patches/apply_xray_json_support.py --root .
 
-      - name: Apply original Prism UI navigation migration
+      - name: Apply original FlClash UI migration
         working-directory: client/XrayReference
-        run: python3 ../patches/apply_prism_ui.py --root .
+        run: python3 ../patches/apply_prism_ui.py --root . --original-root ../FlClash
+
+      - name: Apply FLCXRAP branding
+        working-directory: client/XrayReference
+        run: python3 ../patches/apply_flcxrap_branding.py --root .
 
       - name: Resolve Flutter dependencies
         working-directory: client/XrayReference
@@ -165,34 +169,34 @@ jobs:
           find dist -maxdepth 2 -type f -name '*.apk' -print
           apk="$(find dist -maxdepth 2 -type f -name '*.apk' | head -n 1)"
           test -n "$apk"
-          cp "$apk" dist/AeryxVPN-FlClash-Xray-arm64.apk
-          sha256sum dist/AeryxVPN-FlClash-Xray-arm64.apk > dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+          cp "$apk" dist/FLCXRAP-arm64.apk
+          sha256sum dist/FLCXRAP-arm64.apk > dist/FLCXRAP-arm64.apk.sha256
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AeryxVPN-FlClash-Xray-Android-ARM64
+          name: FLCXRAP-Android-ARM64
           path: |
-            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk
-            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+            client/XrayReference/dist/FLCXRAP-arm64.apk
+            client/XrayReference/dist/FLCXRAP-arm64.apk.sha256
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish APK in AeryxVPN Releases
         uses: ncipollo/release-action@v1
         with:
-          tag: aeryx-flclash-xray
-          name: AeryxVPN FlClash Xray for Android
+          tag: flcxrap-android
+          name: FLCXRAP for Android
           body: |
-            Android ARM64 build from the AeryxVPN FlClash Xray workspace.
+            Android ARM64 build of FLCXRAP with the Xray runtime and AeryxVPN JSON subscription importer.
 
             Includes the AeryxVPN multi-profile Xray JSON importer and the updated Xray-core fork snapshot pinned by this workflow.
 
             This build uses the project's development signing fallback (.dev application ID) because no private release keystore is stored in this repository.
           commit: ${{ github.sha }}
           artifacts: |
-            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk
-            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+            client/XrayReference/dist/FLCXRAP-arm64.apk
+            client/XrayReference/dist/FLCXRAP-arm64.apk.sha256
           artifactErrorsFailBuild: true
           allowUpdates: true
           removeArtifacts: true

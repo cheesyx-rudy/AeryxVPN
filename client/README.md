@@ -1,13 +1,13 @@
 # AeryxVPN Android client
 
-Android Xray build workspace based on the public wyusgw/FlClash fork.
+Android Xray build workspace based on the public wyusgw/FLCXRAP fork.
 
 ## Build output
 
-The workflow Build AeryxVPN FlClash Xray builds an Android ARM64 APK, uploads it as an Actions artifact, and publishes it to the repository release:
+The workflow Build FLCXRAP builds an Android ARM64 APK, uploads it as an Actions artifact, and publishes it to the repository release:
 
-- Release: https://github.com/cheesyx-rudy/AeryxVPN/releases/tag/aeryx-flclash-xray
-- Artifact: AeryxVPN-FlClash-Xray-arm64.apk
+- Release: https://github.com/cheesyx-rudy/AeryxVPN/releases/tag/flcxrap-android
+- Artifact: FLCXRAP-arm64.apk
 
 The workflow checks out the Xray application submodule and updates its nested Xray-core source to wyusgw/Xray-core commit 15c042d1290db2efdb4d10d4eea57fb62798c448 before building. This is the latest commit on that fork's main branch verified on 26 December 2026; it retains the fork's protocol extensions. It is not represented as the official upstream XTLS v26.12.22 tree.
 
@@ -26,3 +26,6 @@ The Xray runtime, page providers, profile model, and AeryxVPN JSON importer rema
 ## Signing
 
 No private release keystore is committed. Unless repository signing secrets are configured in the workflow, the release build uses the fork's .dev application ID and debug signing fallback.
+
+
+Application display name: **FLCXRAP**. The Dart package namespace and Android application ID remain unchanged to preserve source imports and avoid breaking in-place upgrades.
