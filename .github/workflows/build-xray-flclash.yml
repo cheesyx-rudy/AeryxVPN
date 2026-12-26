@@ -101,6 +101,10 @@ jobs:
         working-directory: client/XrayReference
         run: python3 ../patches/apply_xray_json_support.py --root .
 
+      - name: Apply original Prism UI navigation migration
+        working-directory: client/XrayReference
+        run: python3 ../patches/apply_prism_ui.py --root .
+
       - name: Resolve Flutter dependencies
         working-directory: client/XrayReference
         env:
