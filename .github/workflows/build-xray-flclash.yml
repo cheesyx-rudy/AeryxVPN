@@ -131,12 +131,22 @@ jobs:
               path = package_root / relative
               source = path.read_text(encoding="utf-8")
               if "package:flutter/rendering.dart" not in source:
+                  replacement = (
+                      "import 'package:flutter/rendering.dart';"
+                      + chr(10)
+                      + "import 'package:flutter/widgets.dart';"
+                  )
                   source = source.replace(
                       "import 'package:flutter/widgets.dart';",
-                      "import 'package:flutter/rendering.dart';\\nimport 'package:flutter/widgets.dart';",
+                      replacement,
                       1,
                   )
                   path.write_text(source, encoding="utf-8")
+              patched = path.read_text(encoding="utf-8")
+              if "import 'package:flutter/rendering.dart';" not in patched:
+                  raise SystemExit(f"rendering import was not added to {path}")
+              if "import 'package:flutter/widgets.dart';" not in patched:
+                  raise SystemExit(f"widgets import was lost from {path}")
           print(f"Patched Prism UI framework imports in {package_root}")
           PY
 
