@@ -1,0 +1,6 @@
+[submodule "client/FlClash"]
+	path = client/FlClash
+	url = https://github.com/concord-net/FlClash.git
+[submodule "client/XrayReference"]
+	path = client/XrayReference
+	url = https://github.com/wyusgw/FlClash.git
