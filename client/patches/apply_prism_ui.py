@@ -77,7 +77,10 @@ NAV_REPLACEMENT = '''      NavigationItem(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
-    root = parser.parse_args().root.resolve()
+    parser.add_argument("--original-root", type=Path, required=True)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    original_root = args.original_root.resolve()
     patch_dir = Path(__file__).resolve().parent / "prism_ui"
 
     pubspec_path = root / "pubspec.yaml"
@@ -98,14 +101,18 @@ def main() -> None:
 
     ui_dir = root / "lib/ui"
     ui_dir.mkdir(parents=True, exist_ok=True)
-    for name in ("prism_glyphs.dart", "prism_navigation_frame.dart"):
-        shutil.copyfile(patch_dir / name, ui_dir / name)
 
-    upstream_ui = patch_dir / "upstream_ui"
-    for source in upstream_ui.rglob("*.dart"):
-        target = ui_dir / source.relative_to(upstream_ui)
+    original_ui = original_root / "lib/ui"
+    if not original_ui.is_dir():
+        raise RuntimeError(f"Original FlClash UI directory not found: {original_ui}")
+    for source in original_ui.rglob("*.dart"):
+        target = ui_dir / source.relative_to(original_ui)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+
+    # Project overlay files adapt the original Prism shell to Xray's providers.
+    for name in ("prism_glyphs.dart", "prism_navigation_frame.dart"):
+        shutil.copyfile(patch_dir / name, ui_dir / name)
 
     home_path = root / "lib/pages/home.dart"
     home = home_path.read_text(encoding="utf-8")

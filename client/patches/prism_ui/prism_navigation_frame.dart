@@ -19,11 +19,12 @@ class PrismNavigationFrame extends ConsumerWidget {
 
   Glyph _glyph(PageLabel label) => switch (label) {
     PageLabel.dashboard => AppGlyphs.dashboard,
+    PageLabel.proxies => AppGlyphs.proxies,
     PageLabel.profiles => AppGlyphs.profiles,
     PageLabel.rules => AppGlyphs.rules,
     PageLabel.logs => AppGlyphs.logs,
+    PageLabel.usage => AppGlyphs.dataUsage,
     PageLabel.tools => AppGlyphs.tools,
-    PageLabel.proxies => AppGlyphs.dashboard,
   };
 
   @override
@@ -114,11 +115,12 @@ class _MobileNavigationFrame extends StatelessWidget {
 
   Glyph _glyph(PageLabel label) => switch (label) {
     PageLabel.dashboard => AppGlyphs.dashboard,
+    PageLabel.proxies => AppGlyphs.proxies,
     PageLabel.profiles => AppGlyphs.profiles,
     PageLabel.rules => AppGlyphs.rules,
     PageLabel.logs => AppGlyphs.logs,
+    PageLabel.usage => AppGlyphs.dataUsage,
     PageLabel.tools => AppGlyphs.tools,
-    PageLabel.proxies => AppGlyphs.dashboard,
   };
 
   @override

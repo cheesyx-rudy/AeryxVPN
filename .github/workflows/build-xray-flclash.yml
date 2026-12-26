@@ -105,6 +105,10 @@ jobs:
         working-directory: client/XrayReference
         run: python3 ../patches/apply_prism_ui.py --root . --original-root ../FlClash
 
+      - name: Apply FLCXRAP full UI port
+        working-directory: client/XrayReference
+        run: python3 ../patches/apply_flcxrap_ui.py --root .
+
       - name: Apply FLCXRAP branding
         working-directory: client/XrayReference
         run: python3 ../patches/apply_flcxrap_branding.py --root .
@@ -165,7 +169,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
         run: |
-          dart setup.dart android --arch arm64 --env pre -v
+          dart setup.dart android --arch arm64 --env stable -v
           find dist -maxdepth 2 -type f -name '*.apk' -print
           apk="$(find dist -maxdepth 2 -type f -name '*.apk' | head -n 1)"
           test -n "$apk"
