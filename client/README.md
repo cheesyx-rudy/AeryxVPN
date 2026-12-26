@@ -17,9 +17,11 @@ The script client/patches/apply_xray_json_support.py is applied in CI to the Xra
 
 The application converts imported nodes into its own Xray runtime configuration. This importer does not claim to preserve every top-level feature of a full Xray config (for example, the source profile's original balancers and burstObservatory objects).
 
-## UI status
+## UI migration
 
-The current Xray fork uses its own material_ui interface. The original FlClash v0.9.5 uses the newer prism_ui design system and a significantly different widget and page structure. The original UI has NOT been ported one-to-one in this branch; copying only the theme or home screen would not produce visual parity. A full UI migration still requires porting the upstream UI framework and reconciling its app-level APIs with the Xray runtime.
+The build applies a Prism UI migration overlay from client/patches. It pins the original FlClClash Prism UI submodule revision, adapts the upstream responsive navigation shell to the Xray fork's Riverpod navigation state, and exposes the existing Profiles screen in the navigation. Desktop navigation uses the Prism sidebar; mobile uses the Prism floating dock or bottom bar.
+
+The Xray runtime, page providers, profile model, and AeryxVPN JSON importer remain in the Xray fork. The existing page bodies still contain Xray-fork Material UI components; they have not all been rewritten to their upstream Prism UI counterparts yet, so this is a staged UI migration rather than a claim of complete pixel-for-pixel parity.
 
 ## Signing
 
