@@ -6,6 +6,8 @@ import 'package:fl_clash/ui/icons/app_glyphs.dart';
 import 'package:fl_clash/widgets/inherited.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:prism_ui/icons/animated_glyph.dart' show AnimatedGlyph;
+import 'package:prism_ui/icons/glyph.dart' show Glyph;
 import 'package:prism_ui/prism_ui.dart' as prism;
 
 /// Prism UI navigation frame adapted to the Xray fork's existing page/provider
@@ -15,7 +17,7 @@ class PrismNavigationFrame extends ConsumerWidget {
 
   final Widget child;
 
-  prism.Glyph _glyph(PageLabel label) => switch (label) {
+  Glyph _glyph(PageLabel label) => switch (label) {
     PageLabel.dashboard => AppGlyphs.dashboard,
     PageLabel.profiles => AppGlyphs.profiles,
     PageLabel.rules => AppGlyphs.rules,
@@ -110,7 +112,7 @@ class _MobileNavigationFrame extends StatelessWidget {
   final ValueChanged<int> onSelected;
   final Widget child;
 
-  prism.Glyph _glyph(PageLabel label) => switch (label) {
+  Glyph _glyph(PageLabel label) => switch (label) {
     PageLabel.dashboard => AppGlyphs.dashboard,
     PageLabel.profiles => AppGlyphs.profiles,
     PageLabel.rules => AppGlyphs.rules,
@@ -152,7 +154,7 @@ class _MobileNavigationFrame extends StatelessWidget {
             destinations: [
               for (final (index, item) in items.indexed)
                 prism.NavigationDestination(
-                  icon: prism.AnimatedGlyph(
+                  icon: AnimatedGlyph(
                     glyph: _glyph(item.label),
                     filled: index == selectedIndex,
                   ),

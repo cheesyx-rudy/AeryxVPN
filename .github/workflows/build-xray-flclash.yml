@@ -111,6 +111,35 @@ jobs:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
         run: flutter pub get
 
+      - name: Patch Prism UI Flutter framework imports
+        working-directory: client/XrayReference
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
+
+          root = Path.cwd()
+          config_path = root / ".dart_tool" / "package_config.json"
+          config = json.loads(config_path.read_text(encoding="utf-8"))
+          entry = next(item for item in config["packages"] if item["name"] == "prism_ui")
+          uri = entry["rootUri"]
+          parsed = urlparse(uri)
+          package_root = Path(unquote(parsed.path)) if parsed.scheme == "file" else (config_path.parent / unquote(uri)).resolve()
+          for relative in ("lib/prism_list.dart", "lib/route_motion_hold.dart"):
+              path = package_root / relative
+              source = path.read_text(encoding="utf-8")
+              if "package:flutter/rendering.dart" not in source:
+                  source = source.replace(
+                      "import 'package:flutter/widgets.dart';",
+                      "import 'package:flutter/rendering.dart';\\nimport 'package:flutter/widgets.dart';",
+                      1,
+                  )
+                  path.write_text(source, encoding="utf-8")
+          print(f"Patched Prism UI framework imports in {package_root}")
+          PY
+
       - name: Format and test subscription importer
         working-directory: client/XrayReference
         run: |
