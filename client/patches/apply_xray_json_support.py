@@ -68,13 +68,13 @@ int _usableOutboundCount(Map profile) {
 }
 
 
-/// Upstream Xray names the second generation \`hysteria\`, with a \`hysteria\`
-/// transport and \`hysteriaSettings\`; this fork uses \`hysteria2\`.
+/// Upstream Xray names the second generation `hysteria`, with a `hysteria`
+/// transport and `hysteriaSettings`; this fork uses `hysteria2`.
 bool _isUpstreamHysteria2(Map<String, dynamic> node) {
   final settings = node['settings'];
   return node['protocol'] == 'hysteria' &&
       settings is Map &&
-      '\${settings['version']}' == '2';
+      '${settings['version']}' == '2';
 }
 
 void _renameHysteria2(Map<String, dynamic> node) {
