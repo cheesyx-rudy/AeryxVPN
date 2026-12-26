@@ -1,0 +1,153 @@
+name: Build AeryxVPN FlClash Xray
+
+on:
+  push:
+    branches:
+      - aeryx/dual-core-flclash-android
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.47.4"
+  GO_VERSION: "1.27.1"
+  NDK_VERSION: "r28c"
+  XRAY_CORE_COMMIT: "15c042d1290db2efdb4d10d4eea57fb62798c448"
+
+jobs:
+  android-arm64:
+    name: Android ARM64 APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AeryxVPN workspace
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Initialize Xray fork and nested core
+        shell: bash
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          git submodule update --init client/XrayReference
+          git -C client/XrayReference submodule sync --recursive
+          git -C client/XrayReference submodule update --init core/Xray-core
+          git -C client/XrayReference/core/Xray-core checkout "$XRAY_CORE_COMMIT"
+          git -C client/XrayReference/core/Xray-core rev-parse HEAD
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: client/XrayReference/core/go.sum
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: client/XrayReference/plugins/rust_api/rust
+          cache-directories: client/XrayReference/.dart_tool/hooks_runner
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Set up Android NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: ${{ env.NDK_VERSION }}
+          add-to-path: true
+          link-to-sdk: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Setup Android Signing
+        shell: bash
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [[ -n "$KEYSTORE" ]]; then
+            echo "$KEYSTORE" | base64 --decode > client/XrayReference/android/app/keystore.jks
+            {
+              echo "keyAlias=$KEY_ALIAS"
+              echo "storePassword=$STORE_PASSWORD"
+              echo "keyPassword=$KEY_PASSWORD"
+            } >> client/XrayReference/android/local.properties
+          fi
+
+      - name: Apply AeryxVPN JSON importer
+        working-directory: client/XrayReference
+        run: python3 ../patches/apply_xray_json_support.py --root .
+
+      - name: Resolve Flutter dependencies
+        working-directory: client/XrayReference
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: flutter pub get
+
+      - name: Format and test subscription importer
+        working-directory: client/XrayReference
+        run: |
+          dart format lib/common/subscription.dart test/common/subscription_test.dart
+          flutter test test/common/subscription_test.dart --reporter expanded
+
+      - name: Build ARM64 Android package
+        working-directory: client/XrayReference
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          dart setup.dart android --arch arm64 --env pre -v
+          find dist -maxdepth 2 -type f -name '*.apk' -print
+          apk="$(find dist -maxdepth 2 -type f -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          cp "$apk" dist/AeryxVPN-FlClash-Xray-arm64.apk
+          sha256sum dist/AeryxVPN-FlClash-Xray-arm64.apk > dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeryxVPN-FlClash-Xray-Android-ARM64
+          path: |
+            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk
+            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK in AeryxVPN Releases
+        uses: ncipollo/release-action@v1
+        with:
+          tag: aeryx-flclash-xray
+          name: AeryxVPN FlClash Xray for Android
+          body: |
+            Android ARM64 build from the AeryxVPN FlClash Xray workspace.
+
+            Includes the AeryxVPN multi-profile Xray JSON importer and the updated Xray-core fork snapshot pinned by this workflow.
+
+            This build uses the project's development signing fallback (.dev application ID) because no private release keystore is stored in this repository.
+          commit: ${{ github.sha }}
+          artifacts: |
+            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk
+            client/XrayReference/dist/AeryxVPN-FlClash-Xray-arm64.apk.sha256
+          artifactErrorsFailBuild: true
+          allowUpdates: true
+          removeArtifacts: true
+          replacesArtifacts: true
+          makeLatest: true
