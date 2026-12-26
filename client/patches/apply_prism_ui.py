@@ -101,6 +101,12 @@ def main() -> None:
     for name in ("prism_glyphs.dart", "prism_navigation_frame.dart"):
         shutil.copyfile(patch_dir / name, ui_dir / name)
 
+    upstream_ui = patch_dir / "upstream_ui"
+    for source in upstream_ui.rglob("*.dart"):
+        target = ui_dir / source.relative_to(upstream_ui)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+
     home_path = root / "lib/pages/home.dart"
     home = home_path.read_text(encoding="utf-8")
     import_line = "import 'package:fl_clash/ui/prism_navigation_frame.dart';"
