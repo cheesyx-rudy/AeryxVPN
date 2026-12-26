@@ -67,6 +67,30 @@ int _usableOutboundCount(Map profile) {
   }).length;
 }
 
+
+/// Upstream Xray names the second generation \`hysteria\`, with a \`hysteria\`
+/// transport and \`hysteriaSettings\`; this fork uses \`hysteria2\`.
+bool _isUpstreamHysteria2(Map<String, dynamic> node) {
+  final settings = node['settings'];
+  return node['protocol'] == 'hysteria' &&
+      settings is Map &&
+      '\${settings['version']}' == '2';
+}
+
+void _renameHysteria2(Map<String, dynamic> node) {
+  node['protocol'] = 'hysteria2';
+  final stream = node['streamSettings'];
+  if (stream is! Map) return;
+  final renamed = Map<String, dynamic>.from(stream);
+  if (renamed['network'] == 'hysteria') {
+    renamed['network'] = 'hysteria2';
+  }
+  if (renamed.containsKey('hysteriaSettings')) {
+    renamed['hysteria2Settings'] = renamed.remove('hysteriaSettings');
+  }
+  node['streamSettings'] = renamed;
+}
+
 List<Map<String, dynamic>> _normaliseJsonOutbounds(
   List outbounds, {
   Map<String, String> regions = const {},
@@ -111,12 +135,13 @@ List<Map<String, dynamic>> _fromProfileArray(List<Map> profiles) {
   }
 
   if (selected == null && profiles.isNotEmpty) {
-    selected = profiles.first;
+    var best = profiles.first;
     for (final profile in profiles.skip(1)) {
-      if (_usableOutboundCount(profile) > _usableOutboundCount(selected)) {
-        selected = profile;
+      if (_usableOutboundCount(profile) > _usableOutboundCount(best)) {
+        best = profile;
       }
     }
+    selected = best;
   }
   if (selected == null || selected['outbounds'] is! List) return const [];
 
