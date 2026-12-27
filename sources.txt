@@ -1,0 +1,7 @@
+# Одна секция = одна отдельная JSON-подписка.
+# Несколько URL внутри секции объединяются в одну подписку.
+# Для следующей подписки добавь новую секцию с другим именем.
+
+[halyavaboost.vspboost.ru]
+https://HalyavaBoost.vspboost.ru/s/Adx2tN
+https://admin2.vspboost.ru/s/rZ7ekY
