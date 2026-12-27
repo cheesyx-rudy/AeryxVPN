@@ -1,9 +1,0 @@
-#profile-title: AeryxVPN
-#support-url: https://t.me/cheesyx
-#profile-web-page-url: https://t.me/AeryxVPN
-#profile-update-interval: 1
-#announce: Полный перезд на JSON. Новые подписки можно взять в нашем канале @AeryxVPN
-
-vless://24835d25-c44f-003a-98fd-ddcc7f5ee4e4@178.213.23.27:443?encryption=none&security=reality&sni=staging.afa-group.ru&fp=chrome&pbk=fz_xpZfQks3oa9c_d1OSokmTgmJuGbvFMkyK0Qt8w3I&sid=27efcad9d51c3d29&type=xhttp&mode=stream-one&path=%2Fassets&extra=%7B%22xmux%22%3A%7B%22maxConnections%22%3A%222-3%22%2C%22cMaxReuseTimes%22%3A0.0%2C%22hMaxRequestTimes%22%3A%22700-1100%22%2C%22hMaxReusableSecs%22%3A%222700-4200%22%2C%22hKeepAlivePeriod%22%3A0.0%7D%7D#Полный перезд на JSON.
-vless://24835d25-c44f-0029-98fd-ddcc7f5ee4e4@77.223.110.100:443?encryption=none&security=reality&sni=driver-helper.ru&fp=chrome&pbk=kYwdZueXQt_DEKPrWTw8yoj6G4AWqupg8UrWjAgWbkE&sid=865c93f712b2035b&type=xhttp&mode=stream-one&path=%2Fassets&extra=%7B%22xmux%22%3A%7B%22maxConnections%22%3A%222-3%22%2C%22cMaxReuseTimes%22%3A0.0%2C%22hMaxRequestTimes%22%3A%22700-1100%22%2C%22hMaxReusableSecs%22%3A%222700-4200%22%2C%22hKeepAlivePeriod%22%3A0.0%7D%7D#Новые подписки можно взять
-vless://24835d25-c44f-0037-98fd-ddcc7f5ee4e4@178.213.23.19:443?encryption=none&security=reality&sni=app.staging.imsleads.ru&fp=firefox&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=a536de3867113a48&type=xhttp&mode=stream-one&path=%2Fstatic&extra=%7B%22xmux%22%3A%7B%22maxConnections%22%3A%222-3%22%2C%22cMaxReuseTimes%22%3A0.0%2C%22hMaxRequestTimes%22%3A%22700-1100%22%2C%22hMaxReusableSecs%22%3A%222700-4200%22%2C%22hKeepAlivePeriod%22%3A0.0%7D%7D#в нашем канале @AeryxVPN
