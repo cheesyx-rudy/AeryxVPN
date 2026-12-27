@@ -45,6 +45,20 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(outbound["streamSettings"]["wsSettings"]["path"], "/edge")
         self.assertEqual(outbound["streamSettings"]["realitySettings"]["publicKey"], "public-key")
 
+    def test_invalid_vless_uri_is_reported_but_valid_nodes_are_kept(self):
+        valid = (
+            "vless://00000000-0000-4000-8000-000000000001@example.com:443"
+            "?security=reality&sni=example.com&pbk=public-key#Good"
+        )
+        parsed = parse_source_content(
+            valid + "\\n" + "vless://admin2.vspboost.ru",
+            "https://admin2.vspboost.ru/s/example",
+        )
+        self.assertEqual(len(parsed["profiles"]), 1)
+        self.assertEqual(parsed["skipped"], 1)
+        combined = json.loads(combine_sources_for_test([parsed]))
+        self.assertEqual(combined[0]["remarks"], "Good")
+
 
 def combine_sources_for_test(parsed):
     return combine_sources(parsed)
