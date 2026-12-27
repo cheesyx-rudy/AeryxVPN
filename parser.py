@@ -81,7 +81,7 @@ def parse_sources(text: str) -> list[dict[str, object]]:
 
 def default_hwid() -> str:
     configured = os.environ.get("HAPP_HWID", "").strip()
-    if configured:
+    if configured and re.fullmatch(r"[A-Za-z0-9=-]{10,64}", configured):
         return configured
 
     repository = os.environ.get("GITHUB_REPOSITORY", "").strip() or "AeryxVPN"
