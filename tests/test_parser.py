@@ -20,7 +20,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(groups[0]["name"], "alpha.example")
 
     def test_single_json_is_returned_unchanged(self):
-        raw = '[\\n  {"remarks": "Original name", "outbounds": []}\\n]\\n'
+        raw = '[\n  {"remarks": "Original name", "outbounds": []}\n]\n'
         parsed = parse_source_content(raw, "https://example.test/sub")
         self.assertEqual(combine_sources_for_test([parsed]), raw)
 
