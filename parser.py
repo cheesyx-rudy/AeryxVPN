@@ -379,9 +379,21 @@ def parse_source_content(content: str, source_url: str) -> dict[str, object]:
         host = safe_source_label(source_url)
         raise ValueError(f"{host}: ответ не является Xray JSON и не содержит VLESS URI.")
 
+    profiles: list[dict[str, object]] = []
+    skipped = 0
+    for uri in matches:
+        try:
+            profiles.append(vless_uri_to_profile(uri))
+        except (ValueError, TypeError):
+            # A URI without the UUID/server/port required by Xray is not a usable
+            # proxy profile. Keep valid entries from the same feed; never invent
+            # credentials or endpoint values to make a malformed link look valid.
+            skipped += 1
+
     return {
         "kind": "uri",
-        "profiles": [vless_uri_to_profile(uri) for uri in matches],
+        "profiles": profiles,
+        "skipped": skipped,
     }
 
 
@@ -418,7 +430,9 @@ def update_group(
         parsed = parse_source_content(content, str(url))
         parsed_sources.append(parsed)
         count = len(parsed["profiles"])
-        print(f"[{name}] {label}: {count} профилей ({parsed['kind']})")
+        skipped = int(parsed.get("skipped", 0))
+        suffix = f" · пропущено некорректных URI: {skipped}" if skipped else ""
+        print(f"[{name}] {label}: {count} профилей ({parsed['kind']}){suffix}")
 
     output = combine_sources(parsed_sources)
     path = OUTPUT_DIR / f"{name}.json"
