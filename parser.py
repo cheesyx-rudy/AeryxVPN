@@ -177,13 +177,39 @@ def vless_uri_to_profile(uri: str) -> dict[str, object]:
     if parsed.scheme.lower() != "vless":
         raise ValueError(f"неподдерживаемая URI-схема: {parsed.scheme or 'unknown'}")
 
-    host = parsed.hostname or ""
-    port = parsed.port
-    user_id = unquote(parsed.username or "")
-    if not host or not port or not user_id:
-        raise ValueError("VLESS URI не содержит обязательные UUID, host или port.")
-
     query = parse_qs(parsed.query, keep_blank_values=True)
+    host = parsed.hostname or query_value(query, "address", query_value(query, "server"))
+    user_id = unquote(parsed.username or query_value(query, "uuid", query_value(query, "id")))
+
+    try:
+        port = parsed.port
+    except ValueError:
+        port = None
+    if not port:
+        raw_port = query_value(query, "port", query_value(query, "server_port"))
+        try:
+            port = int(raw_port) if raw_port else None
+        except ValueError:
+            port = None
+
+    missing = []
+    if not user_id:
+        missing.append("UUID")
+    if not host:
+        missing.append("host")
+    if not port or not 1 <= port <= 65535:
+        missing.append("port")
+    if missing:
+        query_keys = ",".join(sorted(query.keys())) or "none"
+        raise ValueError(
+            "VLESS URI: отсутствуют или некорректны "
+            + ", ".join(missing)
+            + f" (userinfo={'yes' if parsed.username else 'no'}, "
+            + f"hostname={'yes' if parsed.hostname else 'no'}, "
+            + f"explicit_port={'yes' if parsed.port else 'no'}, "
+            + f"query_keys={query_keys})."
+        )
+
     security = query_value(query, "security", "none").lower()
     network = query_value(query, "type", "tcp").lower()
     name = unquote(parsed.fragment).strip() or host
