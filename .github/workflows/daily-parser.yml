@@ -10,6 +10,8 @@ on:
       - main
     paths:
       - "parser.py"
+      - "xray_grouping.py"
+      - "mix-profile-template.json"
       - "sources.txt"
       - "requirements.txt"
       - ".github/workflows/daily-parser.yml"
