@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "parser.py"
+      - "xray_grouping.py"
+      - "mix-profile-template.json"
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/validate.yml"
