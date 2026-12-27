@@ -51,7 +51,7 @@ class ParserTests(unittest.TestCase):
             "?security=reality&sni=example.com&pbk=public-key#Good"
         )
         parsed = parse_source_content(
-            valid + "\\n" + "vless://admin2.vspboost.ru",
+            valid + "\n" + "vless://admin2.vspboost.ru",
             "https://admin2.vspboost.ru/s/example",
         )
         self.assertEqual(len(parsed["profiles"]), 1)
