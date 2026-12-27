@@ -1,0 +1,603 @@
+{
+  "api": {
+    "services": [
+      "StatsService"
+    ],
+    "tag": "api"
+  },
+  "burstObservatory": {
+    "pingConfig": {
+      "connectivity": "https://browser.yandex.ru/generate_204",
+      "destination": "https://www.google.com",
+      "httpMethod": "GET",
+      "interval": "15s",
+      "sampling": 4,
+      "timeout": "2s"
+    },
+    "subjectSelector": [
+      "proxy"
+    ]
+  },
+  "dns": {
+    "disableCache": false,
+    "hosts": {
+      "lkfl2.nalog.ru": [
+        "213.24.64.175",
+        "213.24.64.17"
+      ],
+      "lknpd.nalog.ru": [
+        "213.24.64.181"
+      ],
+      "safe.dot.dns.yandex.net": [
+        "77.88.8.88",
+        "77.88.8.2",
+        "2a02:6b8::feed:bad",
+        "2a02:6b8:0:1::feed:bad"
+      ],
+      "security.cloudflare-dns.com": [
+        "1.1.1.2",
+        "1.0.0.2",
+        "2606:4700:4700::1112",
+        "2606:4700:4700::1002"
+      ]
+    },
+    "queryStrategy": "UseIPv4",
+    "serveExpiredTTL": 10,
+    "serveStale": true,
+    "servers": [
+      "https://security.cloudflare-dns.com/dns-query",
+      "https+local://security.cloudflare-dns.com/dns-query",
+      "https+local://dns.google/dns-query",
+      "tcp+local://77.88.8.88:53"
+    ],
+    "useSystemHosts": true
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true,
+        "routeOnly": true
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true,
+        "routeOnly": true
+      },
+      "tag": "http"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 11111,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "metrics_in"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10085,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "api_in"
+    }
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "meta": null,
+  "metrics": {
+    "tag": "metrics_out"
+  },
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "settings": {},
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "UseIPv4",
+          "tcpKeepAliveIdle": 60,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        }
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
+  ],
+  "policy": {
+    "levels": {
+      "0": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "statsUserDownlink": true,
+        "statsUserUplink": true,
+        "uplinkOnly": 1
+      },
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "statsUserDownlink": true,
+        "statsUserUplink": true,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "remarks": "",
+  "routing": {
+    "balancers": [
+      {
+        "selector": [
+          "proxy"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "tag": "balancer"
+      }
+    ],
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "inboundTag": [
+          "metrics_in"
+        ],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "inboundTag": [
+          "api_in"
+        ],
+        "outboundTag": "api"
+      },
+      {
+        "ip": [
+          "0.0.0.0/32",
+          "::/128"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "outboundTag": "block",
+        "protocol": [
+          "bittorrent"
+        ]
+      },
+      {
+        "outboundTag": "block",
+        "port": "6881-6889,51413,21413,17417,37305"
+      },
+      {
+        "domain": [
+          "domain:oneme.ru",
+          "domain:ip.mail.ru",
+          "domain:2ip.ru",
+          "domain:2ip.io",
+          "domain:ipinfo.io",
+          "domain:ip-api.com",
+          "domain:ipwho.is",
+          "domain:api.ipify.org",
+          "domain:icanhazip.com",
+          "domain:checkip.amazonaws.com",
+          "domain:ifconfig.me",
+          "domain:ident.me",
+          "domain:ipleak.net",
+          "domain:dnsleaktest.com",
+          "domain:browserleaks.com"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "ip": [
+          "0.0.0.0/8",
+          "10.0.0.0/8",
+          "100.64.0.0/10",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "172.16.0.0/12",
+          "192.0.0.0/24",
+          "192.0.2.0/24",
+          "192.88.99.0/24",
+          "192.168.0.0/16",
+          "198.18.0.0/15",
+          "198.51.100.0/24",
+          "203.0.113.0/24",
+          "224.0.0.0/3",
+          "::/127",
+          "fc00::/7",
+          "fe80::/10",
+          "ff00::/8",
+          "224.0.0.0/4",
+          "255.255.255.255"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "balancerTag": "balancer",
+        "ip": [
+          "1.1.1.2",
+          "1.0.0.2",
+          "2606:4700:4700::1112",
+          "2606:4700:4700::1002"
+        ],
+        "port": 443
+      },
+      {
+        "balancerTag": "balancer",
+        "domain": [
+          "domain:security.cloudflare-dns.com"
+        ],
+        "port": 443
+      },
+      {
+        "ip": [
+          "77.88.8.88",
+          "77.88.8.2",
+          "2a02:6b8::feed:bad",
+          "2a02:6b8:0:1::feed:bad"
+        ],
+        "outboundTag": "direct",
+        "port": 443
+      },
+      {
+        "domain": [
+          "domain:safe.dot.dns.yandex.net"
+        ],
+        "outboundTag": "direct",
+        "port": 443
+      },
+      {
+        "outboundTag": "block",
+        "protocol": [
+          "quic"
+        ]
+      },
+      {
+        "balancerTag": "balancer",
+        "ip": [
+          "149.154.164.0/22",
+          "149.154.160.0/20",
+          "91.108.8.0/22",
+          "91.108.56.0/22",
+          "91.108.4.0/22",
+          "95.161.64.0/20",
+          "149.154.167.0/24",
+          "91.108.16.0/22",
+          "91.108.12.0/22",
+          "91.105.192.0/23",
+          "91.108.20.0/22",
+          "185.76.151.0/24",
+          "149.154.167.0/20",
+          "5.28.128.0/17"
+        ]
+      },
+      {
+        "domain": [
+          "domain:push.apple.com",
+          "domain:api.push.apple.com",
+          "domain:courier.push.apple.com",
+          "domain:gateway.push.apple.com",
+          "domain:feedback.push.apple.com",
+          "domain:mtalk.google.com",
+          "domain:fcm.googleapis.com",
+          "domain:firebaseinstallations.googleapis.com",
+          "domain:firebase.googleapis.com",
+          "domain:firebaseappcheck.googleapis.com",
+          "domain:android.clients.google.com",
+          "domain:push-api.cloud.huawei.com",
+          "domain:hms-push-api.cloud.huawei.com",
+          "domain:push.xiaomi.com",
+          "domain:api.xiaomi.com",
+          "domain:push.samsungosp.com",
+          "domain:updates.push.services.mozilla.com"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "domain:roblox.com",
+          "domain:rbxcdn.com",
+          "domain:rbx.com",
+          "domain:roblox.cn",
+          "domain:robloxusercontent.com",
+          "domain:robloxapi.com"
+        ],
+        "balancerTag": "balancer"
+      },
+      {
+        "balancerTag": "balancer",
+        "domain": [
+          "domain:t.me",
+          "domain:tg.dev",
+          "domain:tg.org",
+          "domain:tx.me",
+          "domain:teleg.xyz",
+          "domain:tgcloud.ai",
+          "domain:telegram.ai",
+          "domain:telegram.asia",
+          "domain:telegram.biz",
+          "domain:telegram.cloud",
+          "domain:telegram.cn",
+          "domain:telegram.co",
+          "domain:telegram.com",
+          "domain:telegram.de",
+          "domain:telegram.dev",
+          "domain:telegram.dog",
+          "domain:telegram.eu",
+          "domain:telegram.fr",
+          "domain:telegram.host",
+          "domain:telegram.in",
+          "domain:telegram.info",
+          "domain:telegram.io",
+          "domain:telegram.jp",
+          "domain:telegram.me",
+          "domain:telegram.net",
+          "domain:telegram.org",
+          "domain:telegram.qa",
+          "domain:telegram.ru",
+          "domain:telegram.services",
+          "domain:telegram.solutions",
+          "domain:telegram.space",
+          "domain:telegram.team",
+          "domain:telegram.tech",
+          "domain:telegram.uk",
+          "domain:telegram.us",
+          "domain:telegram.website",
+          "domain:telegram.xyz",
+          "domain:telegramapp.org",
+          "domain:telegra.ph",
+          "domain:telesco.pe",
+          "domain:nicegram.app",
+          "domain:telegramdownload.com",
+          "domain:cdn-telegram.org",
+          "domain:comments.app",
+          "domain:contest.com",
+          "domain:fragment.com",
+          "domain:graph.org",
+          "domain:quiz.directory",
+          "domain:tdesktop.com",
+          "domain:telega.one",
+          "domain:telegram-cdn.org",
+          "domain:usercontent.dev",
+          "domain:tgram.org",
+          "domain:torg.org"
+        ]
+      },
+      {
+        "domain": [
+          "domain:ru",
+          "domain:su",
+          "domain:xn--p1ai",
+          "domain:yandex.ru",
+          "domain:yandex.net",
+          "domain:yastatic.net",
+          "domain:yandex.com",
+          "domain:vk.com",
+          "domain:vk.ru",
+          "domain:vk.me",
+          "domain:userapi.com",
+          "domain:vkuseraudio.net",
+          "domain:vk-cdn.net",
+          "domain:vk-portal.net",
+          "domain:ok.ru",
+          "domain:mail.ru",
+          "domain:my.mail.ru",
+          "domain:avito.ru",
+          "domain:ozon.ru",
+          "domain:wildberries.ru",
+          "domain:sberbank.ru",
+          "domain:online.sberbank.ru",
+          "domain:alfabank.ru",
+          "domain:alfa-bank.ru",
+          "domain:tbank.ru",
+          "domain:tinkoff.ru",
+          "domain:vtb.ru",
+          "domain:gazprombank.ru",
+          "domain:gosuslugi.ru",
+          "domain:nalog.ru",
+          "domain:mos.ru",
+          "domain:mosreg.ru",
+          "domain:rzd.ru",
+          "domain:pochta.ru",
+          "domain:aeroflot.ru",
+          "domain:2gis.ru",
+          "domain:hh.ru",
+          "domain:kinopoisk.ru",
+          "domain:ivi.ru",
+          "domain:rutube.ru",
+          "domain:vkvideo.ru",
+          "domain:ya.ru",
+          "domain:yandex.by",
+          "domain:yandex.kz",
+          "domain:yandexcloud.net",
+          "domain:yandexcloud.ru",
+          "domain:yandex-team.ru",
+          "domain:yandex-team.com",
+          "domain:yastat.net",
+          "domain:yandexmaps.com",
+          "domain:yandexmaps.net",
+          "domain:yandex.st",
+          "domain:dzen.ru",
+          "domain:edadeal.ru",
+          "domain:toloka.ai",
+          "domain:vk.cc",
+          "domain:vk.link",
+          "domain:vk.team",
+          "domain:vk.company",
+          "domain:vkuservideo.net",
+          "domain:vkuserlive.net",
+          "domain:odnoklassniki.ru",
+          "domain:odkl.ru",
+          "domain:list.ru",
+          "domain:inbox.ru",
+          "domain:bk.ru",
+          "domain:cloud.mail.ru",
+          "domain:sber.ru",
+          "domain:sberdevices.ru",
+          "domain:sberbank.com",
+          "domain:sbermarket.ru",
+          "domain:alfabank.com",
+          "domain:tinkoffjournal.ru",
+          "domain:vtb.com",
+          "domain:gpb.ru",
+          "domain:rshb.ru",
+          "domain:psbank.ru",
+          "domain:sovcombank.ru",
+          "domain:domrf.ru",
+          "domain:cbr.ru",
+          "domain:banki.ru",
+          "domain:yoomoney.ru",
+          "domain:yoomoney.com",
+          "domain:nspk.ru",
+          "domain:mironline.ru",
+          "domain:koronapay.com",
+          "domain:nalog.gov.ru",
+          "domain:sfr.gov.ru",
+          "domain:pfr.gov.ru",
+          "domain:fssp.gov.ru",
+          "domain:rosreestr.gov.ru",
+          "domain:pravo.gov.ru",
+          "domain:publication.pravo.gov.ru",
+          "domain:government.ru",
+          "domain:kremlin.ru",
+          "domain:minfin.gov.ru",
+          "domain:customs.gov.ru",
+          "domain:zakupki.gov.ru",
+          "domain:bus.gov.ru",
+          "domain:sudrf.ru",
+          "domain:kad.arbitr.ru",
+          "domain:gov.spb.ru",
+          "domain:spb.ru",
+          "domain:tatarstan.ru",
+          "domain:kzn.ru",
+          "domain:youla.ru",
+          "domain:lamoda.ru",
+          "domain:detmir.ru",
+          "domain:dns-shop.ru",
+          "domain:citilink.ru",
+          "domain:mvideo.ru",
+          "domain:eldorado.ru",
+          "domain:hoff.ru",
+          "domain:lemanapro.ru",
+          "domain:drom.ru",
+          "domain:auto.ru",
+          "domain:drive2.ru",
+          "domain:vkusvill.ru",
+          "domain:magnit.ru",
+          "domain:magnitmarket.ru",
+          "domain:lenta.com",
+          "domain:perekrestok.ru",
+          "domain:5ka.ru",
+          "domain:kuper.ru",
+          "domain:samokat.ru",
+          "domain:delivery-club.ru",
+          "domain:chizhik.ru",
+          "domain:metro-cc.ru",
+          "domain:okko.tv",
+          "domain:wink.ru",
+          "domain:kion.ru",
+          "domain:start.ru",
+          "domain:premier.one",
+          "domain:more.tv",
+          "domain:smotrim.ru",
+          "domain:ntv.ru",
+          "domain:1tv.ru",
+          "domain:matchtv.ru",
+          "domain:sportbox.ru",
+          "domain:championat.com",
+          "domain:sports.ru",
+          "domain:rbc.ru",
+          "domain:ria.ru",
+          "domain:tass.ru",
+          "domain:interfax.ru",
+          "domain:lenta.ru",
+          "domain:fontanka.ru",
+          "domain:kp.ru",
+          "domain:rg.ru",
+          "domain:aif.ru",
+          "domain:gazeta.ru",
+          "domain:vedomosti.ru",
+          "domain:kommersant.ru",
+          "domain:iz.ru",
+          "domain:mk.ru",
+          "domain:rzd-bonus.ru",
+          "domain:russianpost.ru",
+          "domain:post.ru",
+          "domain:pobeda.aero",
+          "domain:s7.ru",
+          "domain:utair.ru",
+          "domain:smartavia.com",
+          "domain:azimuth.aero",
+          "domain:tutu.ru",
+          "domain:aviasales.ru",
+          "domain:2gis.com",
+          "domain:rabota.ru",
+          "domain:superjob.ru",
+          "domain:kontur.ru",
+          "domain:sbis.ru",
+          "domain:diadoc.ru",
+          "domain:kontur-extern.ru",
+          "domain:rostelecom.ru",
+          "domain:rt.ru",
+          "domain:mts.ru",
+          "domain:beeline.ru",
+          "domain:megafon.ru",
+          "domain:t2.ru",
+          "domain:tele2.ru",
+          "domain:yota.ru",
+          "domain:dom.ru",
+          "domain:ertelecom.ru",
+          "domain:ngenix.net",
+          "domain:cdnmail.ru",
+          "domain:cdnvideo.ru",
+          "domain:rambler.ru"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "balancerTag": "balancer",
+        "network": "tcp,udp"
+      }
+    ]
+  },
+  "stats": {}
+}

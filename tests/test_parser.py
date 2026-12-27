@@ -1,12 +1,21 @@
 import json
 import unittest
 
-from parser import (
-    combine_sources,
+from parser import parse_sources
+from xray_grouping import (
+    build_grouped_subscription,
+    country_for_node,
+    parse_share_uri,
     parse_source_content,
-    parse_sources,
-    vless_uri_to_profile,
 )
+
+
+def vless(country: str, host: str, uid: str) -> str:
+    return (
+        f"vless://{uid}@{host}:443?encryption=none&security=reality"
+        f"&sni={host}&fp=chrome&pbk=public-key&sid=1234"
+        f"#{country}"
+    )
 
 
 class ParserTests(unittest.TestCase):
@@ -22,46 +31,100 @@ class ParserTests(unittest.TestCase):
     def test_single_json_is_returned_unchanged(self):
         raw = '[\n  {"remarks": "Original name", "outbounds": []}\n]\n'
         parsed = parse_source_content(raw, "https://example.test/sub")
-        self.assertEqual(combine_sources_for_test([parsed]), raw)
+        self.assertEqual(parsed["kind"], "json")
+        self.assertEqual(parsed["raw"], raw)
 
-    def test_multiple_json_arrays_are_combined_without_mutating_profiles(self):
-        first = parse_source_content('[{"remarks":"A","outbounds":[]}]', "https://a.test")
-        second = parse_source_content('[{"remarks":"B","outbounds":[]}]', "https://b.test")
-        result = json.loads(combine_sources_for_test([first, second]))
-        self.assertEqual([item["remarks"] for item in result], ["A", "B"])
-
-    def test_vless_reality_becomes_xray_profile(self):
-        uri = (
-            "vless://00000000-0000-4000-8000-000000000001@example.com:443"
-            "?encryption=none&security=reality&sni=example.com&fp=chrome"
-            "&pbk=public-key&sid=1234&type=ws&host=cdn.example.com"
-            "&path=%2Fedge#Example"
+    def test_single_vless_uri_becomes_a_country_grouped_subscription(self):
+        uri_de = vless(
+            "🇩🇪 Германия",
+            "node.de",
+            "00000000-0000-4000-8000-000000000001",
         )
-        profile = vless_uri_to_profile(uri)
-        outbound = profile["outbounds"][0]
-        self.assertEqual(profile["remarks"], "Example")
-        self.assertEqual(outbound["protocol"], "vless")
-        self.assertEqual(outbound["streamSettings"]["security"], "reality")
-        self.assertEqual(outbound["streamSettings"]["wsSettings"]["path"], "/edge")
-        self.assertEqual(outbound["streamSettings"]["realitySettings"]["publicKey"], "public-key")
+        uri_us = vless(
+            "🇺🇸 США",
+            "node.us",
+            "00000000-0000-4000-8000-000000000002",
+        )
+        parsed = parse_source_content(
+            uri_de + "\n" + uri_us,
+            "https://feeds.example/sub",
+        )
+        payload, unique_nodes, profile_count = build_grouped_subscription(
+            "feeds.example",
+            parsed["records"],
+        )
+        profiles = json.loads(payload)
 
-    def test_invalid_vless_uri_is_reported_but_valid_nodes_are_kept(self):
-        valid = (
-            "vless://00000000-0000-4000-8000-000000000001@example.com:443"
-            "?security=reality&sni=example.com&pbk=public-key#Good"
+        self.assertEqual(unique_nodes, 2)
+        self.assertEqual(profile_count, 3)
+        self.assertEqual(len(profiles), 3)
+        self.assertEqual(profiles[0]["remarks"], "🇪🇺 Автовыбор | feeds.example")
+        self.assertEqual(len([x for x in profiles[0]["outbounds"] if x["tag"].startswith("proxy-")]), 2)
+        self.assertIn("🇩🇪 Германия | feeds.example", [x["remarks"] for x in profiles])
+        self.assertIn("🇺🇸 США | feeds.example", [x["remarks"] for x in profiles])
+
+    def test_duplicates_are_removed_inside_subscription(self):
+        uri = vless(
+            "🇩🇪 Германия",
+            "node.de",
+            "00000000-0000-4000-8000-000000000001",
+        )
+        parsed = parse_source_content(uri + "\n" + uri, "https://feeds.example/sub")
+        _, unique_nodes, profile_count = build_grouped_subscription(
+            "feeds.example",
+            parsed["records"],
+        )
+        self.assertEqual(unique_nodes, 1)
+        self.assertEqual(profile_count, 2)
+
+    def test_invalid_vless_uri_is_skipped_without_dropping_valid_nodes(self):
+        valid = vless(
+            "🇸🇰 Словакия",
+            "node.sk",
+            "00000000-0000-4000-8000-000000000001",
         )
         parsed = parse_source_content(
             valid + "\n" + "vless://admin2.vspboost.ru",
             "https://admin2.vspboost.ru/s/example",
         )
-        self.assertEqual(len(parsed["profiles"]), 1)
+        self.assertEqual(len(parsed["records"]), 1)
         self.assertEqual(parsed["skipped"], 1)
-        combined = json.loads(combine_sources_for_test([parsed]))
-        self.assertEqual(combined[0]["remarks"], "Good")
 
+    def test_xray_json_records_use_existing_country_remarks(self):
+        source = [{
+            "remarks": "🇫🇮 Финляндия | upstream",
+            "outbounds": [{
+                "tag": "proxy-1",
+                "protocol": "vless",
+                "settings": {
+                    "vnext": [{
+                        "address": "fi.example",
+                        "port": 443,
+                        "users": [{"id": "00000000-0000-4000-8000-000000000001"}],
+                    }]
+                },
+                "streamSettings": {"network": "tcp", "security": "tls"},
+            }],
+        }]
+        parsed = parse_source_content(json.dumps(source), "https://example.test/sub")
+        self.assertEqual(len(parsed["records"]), 1)
+        self.assertEqual(country_for_node(*parsed["records"][0][1:]), "Финляндия")
 
-def combine_sources_for_test(parsed):
-    return combine_sources(parsed)
+    def test_country_falls_back_to_server_suffix(self):
+        self.assertEqual(country_for_node("node", "gateway.de"), "Германия")
+        self.assertEqual(country_for_node("node", "gateway.uk"), "Великобритания")
+
+    def test_vless_reality_converts_to_xray_outbound(self):
+        outbound, label, host = parse_share_uri(vless(
+            "🇸🇰 Словакия",
+            "node.sk",
+            "00000000-0000-4000-8000-000000000001",
+        ))
+        self.assertEqual(outbound["protocol"], "vless")
+        self.assertEqual(outbound["streamSettings"]["security"], "reality")
+        self.assertEqual(outbound["streamSettings"]["realitySettings"]["publicKey"], "public-key")
+        self.assertEqual(label, "🇸🇰 Словакия")
+        self.assertEqual(host, "node.sk")
 
 
 if __name__ == "__main__":
