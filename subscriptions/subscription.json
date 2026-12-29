@@ -1,0 +1,4843 @@
+[
+ {
+  "dns": {
+   "servers": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+   ],
+   "queryStrategy": "UseIP"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "inboundTag": [
+      "reserve-in"
+     ],
+     "balancerTag": "ReserveBalancer"
+    },
+    {
+     "domain": [
+      "domain:mtalk.google.com",
+      "domain:push.apple.com",
+      "domain:api.push.apple.com",
+      "domain:push-apple.com.akadns.net",
+      "domain:*-courier.push.apple.com"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "ip": [
+      "17.0.0.0/8"
+     ],
+     "type": "field",
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.by$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tj",
+      "domain:2gis.ua",
+      "domain:2gis.uz",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:ok.ru",
+      "domain:okcdn.ru",
+      "domain:mycdn.me",
+      "full:st-ok-pts.cdn-vk.ru",
+      "full:st-ok.cdn-vk.ru",
+      "domain:ozon.by",
+      "domain:ozon.com",
+      "domain:ozon.com.by",
+      "domain:ozon.com.kz",
+      "domain:ozon.kz",
+      "domain:ozon.ru",
+      "domain:ozon.tm",
+      "domain:ozone.ru",
+      "domain:ozonru.me",
+      "domain:ozonusercontent.com",
+      "domain:geobasket.ru",
+      "domain:paywb.com",
+      "domain:rwb.ru",
+      "domain:wb-basket.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbpay.ru",
+      "domain:wibes.ru",
+      "domain:wildberries.ru",
+      "regexp:^(.+\\.)?mail\\.ru$",
+      "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+      "regexp:^(.+\\.)?vk\\.(com|ru)$",
+      "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+      "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+      "regexp:^(.+\\.)?vtb\\.ru$",
+      "regexp:^(.+\\.)?rzd\\.ru$",
+      "regexp:^(.+\\.)?gosuslugi\\.ru$",
+      "regexp:^(.+\\.)?ozon(e)?\\.ru$",
+      "regexp:^(.+\\.)?wb\\.ru$",
+      "regexp:^(.+\\.)?wildberries\\.ru$",
+      "regexp:^(.+\\.)?kinopoisk\\.ru$",
+      "regexp:^(.+\\.)?alfa.*\\.ru$",
+      "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+      "regexp:^(.+\\.)?lemanapro\\.ru$",
+      "regexp:^(.+\\.)?rutube\\.ru$",
+      "regexp:^(.+\\.)?mts.*\\.ru$",
+      "regexp:^(.+\\.)?dzen.*\\.ru$",
+      "regexp:^(.+\\.)?x5.*\\.ru$",
+      "regexp:^(.+\\.)?beeline\\.ru$",
+      "regexp:^(.+\\.)?megafon\\.ru$",
+      "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+      "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+      "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+      "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
+      "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+      "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
+      "regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+      "domain:stbid.ru",
+      "domain:1c-bitrix.ru",
+      "domain:1c.ru",
+      "domain:1cfresh.com",
+      "domain:1cloud.ru",
+      "domain:1internet.tv",
+      "domain:300.ya.ru",
+      "domain:47news.ru",
+      "domain:4meeting.me",
+      "domain:5ka.ru",
+      "domain:5post.market",
+      "domain:742231.ms.ok.ru",
+      "domain:8ofpsm7zqu.a.trbcdn.net",
+      "domain:a.auth-nsdi.ru",
+      "domain:a.res-nsdi.ru",
+      "domain:abr.ru",
+      "domain:aclub.ru",
+      "domain:adriver.ru",
+      "domain:gov.ru",
+      "domain:aeroflot.ru",
+      "domain:alformacap.com",
+      "domain:alformacapital.com",
+      "domain:ams2-cdn.2gis.com",
+      "domain:auth-nsdi.ru",
+      "domain:auto.ru",
+      "domain:av.ru",
+      "domain:b.auth-nsdi.ru",
+      "domain:b.res-nsdi.ru",
+      "domain:baltbank.ru",
+      "domain:banka-ui.dev",
+      "domain:banki.ru",
+      "domain:bankline.ru",
+      "domain:flocktory.com",
+      "domain:beta-bank.com",
+      "domain:bitrix24.ru",
+      "domain:boosty.to",
+      "domain:max.ru",
+      "domain:bronevik.com",
+      "domain:mail.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:lemanapro.ru",
+      "domain:oversecure.org",
+      "domain:uxfeedback.ru",
+      "domain:serverstats.ru",
+      "domain:serverstats.ru",
+      "domain:cdnsix.vk-com.ru",
+      "domain:speedstream.ru",
+      "domain:chizhik.club",
+      "domain:citydrive.ru",
+      "domain:clstorage.net",
+      "domain:mts.ru",
+      "domain:rzd.ru",
+      "domain:yadro.ru",
+      "domain:credistory.ru",
+      "domain:avito.ru",
+      "domain:csat.ru",
+      "domain:cscampus.ru",
+      "domain:d-assets.2gis.ru",
+      "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
+      "domain:dbo-dengi.online",
+      "domain:dellin.ru",
+      "domain:disk.2gis.com",
+      "domain:dixy.ru",
+      "domain:dnevnik.ru",
+      "domain:dns-shop.ru",
+      "domain:dodopizza.ru",
+      "domain:dom.ru",
+      "domain:domclick.ru",
+      "domain:donationalerts.com",
+      "domain:drweb.ru",
+      "domain:e5.ru",
+      "domain:edadeal.io",
+      "domain:edadeal.ru",
+      "domain:vk.com",
+      "domain:targetads.io",
+      "domain:fastvps.ru",
+      "domain:fb-cdn.premier.one",
+      "domain:finuslugi.ru",
+      "domain:fivepost.ru",
+      "domain:fix-price.com",
+      "domain:gazeta.ru",
+      "domain:gazprombank.tech",
+      "domain:gazprompay.ru",
+      "domain:get4click.ru",
+      "domain:gorodpay.ru",
+      "domain:gpb.ru",
+      "domain:gpbmobile.ru",
+      "domain:gpmdi.ru",
+      "domain:hh.ru",
+      "domain:idx5.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:imgsmail.ru",
+      "domain:investalfabank.com",
+      "domain:iz.ru",
+      "domain:jivo.ru",
+      "domain:jivochat.com",
+      "domain:jivosite.com",
+      "domain:jsons.injector.3ebra.net",
+      "domain:jua5fcnytm.a.trbcdn.net",
+      "domain:jx5.ru",
+      "domain:kaspersky.com",
+      "domain:kaspersky.ru",
+      "domain:kazanexpress.ru",
+      "domain:kommersant.ru",
+      "domain:kp.ru",
+      "domain:krasyar.ru",
+      "domain:krd.ru",
+      "domain:kuper.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:lmru.tech",
+      "domain:magnit-ru.injector.3ebra.net",
+      "domain:magnit.ru",
+      "domain:max.ru",
+      "domain:tinkoff.ru",
+      "domain:megafon.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:memealerts.com",
+      "domain:alfabank.ru",
+      "domain:mirpayonline.ru",
+      "domain:miya-news.online",
+      "domain:mm.ru",
+      "domain:mnogolososya.ru",
+      "domain:moex.com",
+      "domain:mtscdn.ru",
+      "domain:mtsdengi.ru",
+      "domain:myapelsin.ru",
+      "domain:mymts.ru",
+      "domain:netmonet.co",
+      "domain:nspk.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okolo.app",
+      "domain:oneme.ru",
+      "domain:perekrestok.ru",
+      "domain:rutubelist.ru",
+      "domain:pochta.ru",
+      "domain:userapi.com",
+      "domain:psbank.ru",
+      "domain:psblog.ru",
+      "domain:adhigh.net",
+      "domain:qms.ru",
+      "domain:rambler.ru",
+      "domain:skcrtxr.com",
+      "domain:rbc.ru",
+      "domain:receive-sentry.lmru.tech",
+      "domain:res-nsdi.ru",
+      "domain:rostelecom.ru",
+      "domain:rshb.ru",
+      "domain:rt.ru",
+      "domain:rtbcdn.ru",
+      "domain:russiacalling.com",
+      "domain:rustore.ru",
+      "domain:rutubelist.ru",
+      "domain:rzd-bonus.ru",
+      "domain:s3.yandex.net",
+      "domain:sbermarket.ru",
+      "domain:sbermegamarket.ru",
+      "domain:sbermobile.ru",
+      "domain:sbpgpb.ru",
+      "domain:servicepipe.ru",
+      "domain:mts.ru",
+      "domain:sistema-capital.com",
+      "domain:spvb.ru",
+      "domain:avito.ru",
+      "domain:okcdn.ru",
+      "domain:statad.ru",
+      "domain:beeline.ru",
+      "domain:avito.ru",
+      "domain:stats.vk-portal.net",
+      "domain:svoy.academy",
+      "domain:tamtam.chat",
+      "domain:taximaxim.ru",
+      "domain:taxsee.com",
+      "domain:tbank-online.com",
+      "domain:timeweb.cloud",
+      "domain:timeweb.com",
+      "domain:tips.tips",
+      "domain:tns-counter.ru",
+      "domain:tnt-online.ru",
+      "domain:tochka-tech.com",
+      "domain:tochka.com",
+      "domain:top-fwz1.mail.ru",
+      "domain:topdelivery.ru",
+      "domain:yastatic.net",
+      "domain:trbcdn.net",
+      "domain:tsx.x5static.net",
+      "domain:tu-tu.ru",
+      "domain:tutu.ru",
+      "domain:usedesk.ru",
+      "domain:uxfeedback.ru",
+      "domain:vgtrk.ru",
+      "domain:victoria-group.ru",
+      "domain:volnamobile.ru",
+      "domain:wcm.weborama-tech.ru",
+      "domain:web-static.mindbox.ru",
+      "domain:max.ru",
+      "domain:whoosh.bike",
+      "domain:cbonds.ru",
+      "domain:wink.ru",
+      "domain:ws-api.oneme.ru",
+      "domain:vulpine.email",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:cikrf.ru",
+      "domain:magnit.com",
+      "domain:x5.ru",
+      "domain:x5.tech",
+      "domain:yota.ru",
+      "domain:youla-web-static.mrgcdn.ru",
+      "domain:youla.io",
+      "domain:youla.ru",
+      "domain:zentotem.net",
+      "domain:xn----7sb7akeedqd.xn--p1ai",
+      "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
+      "domain:xn--90ab2c.xn--p1ai",
+      "domain:xn--90aifd0aza.site",
+      "domain:xn--b1aew.xn--p1ai"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WifiBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WifiBalancer",
+     "selector": [
+      "eu"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "reserve"
+    },
+    {
+     "tag": "ReserveBalancer",
+     "selector": [
+      "reserve-out"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "eu",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "de-shield.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "de-shield.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-2",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "nl-3.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "nl-3.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-3",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "fi.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fi.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-4",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "pl.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "pl.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-5",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "lv.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "lv.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-6",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "cz.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "cz.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-7",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "se.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "se.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "eu-8",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "fra.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fra.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "de-shield.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-2",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "nl-3.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-3",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fi.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-4",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "pl.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-5",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "lv.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-6",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "cz.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-7",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "se.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out-8",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fra.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   },
+   {
+    "tag": "reserve",
+    "protocol": "loopback",
+    "settings": {
+     "inboundTag": "reserve-in"
+    }
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "eu",
+    "reserve-out"
+   ]
+  },
+  "remarks": "🇪🇺 🌍 Авто-выбор"
+ },
+ {
+  "dns": {
+   "servers": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+   ],
+   "queryStrategy": "UseIP"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "inboundTag": [
+      "reserve-in"
+     ],
+     "balancerTag": "ReserveBalancer"
+    },
+    {
+     "domain": [
+      "domain:mtalk.google.com",
+      "domain:push.apple.com",
+      "domain:api.push.apple.com",
+      "domain:push-apple.com.akadns.net",
+      "domain:*-courier.push.apple.com"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "ip": [
+      "17.0.0.0/8"
+     ],
+     "type": "field",
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.by$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tj",
+      "domain:2gis.ua",
+      "domain:2gis.uz",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:ok.ru",
+      "domain:okcdn.ru",
+      "domain:mycdn.me",
+      "full:st-ok-pts.cdn-vk.ru",
+      "full:st-ok.cdn-vk.ru",
+      "domain:ozon.by",
+      "domain:ozon.com",
+      "domain:ozon.com.by",
+      "domain:ozon.com.kz",
+      "domain:ozon.kz",
+      "domain:ozon.ru",
+      "domain:ozon.tm",
+      "domain:ozone.ru",
+      "domain:ozonru.me",
+      "domain:ozonusercontent.com",
+      "domain:geobasket.ru",
+      "domain:paywb.com",
+      "domain:rwb.ru",
+      "domain:wb-basket.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbpay.ru",
+      "domain:wibes.ru",
+      "domain:wildberries.ru",
+      "regexp:^(.+\\.)?mail\\.ru$",
+      "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+      "regexp:^(.+\\.)?vk\\.(com|ru)$",
+      "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+      "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+      "regexp:^(.+\\.)?vtb\\.ru$",
+      "regexp:^(.+\\.)?rzd\\.ru$",
+      "regexp:^(.+\\.)?gosuslugi\\.ru$",
+      "regexp:^(.+\\.)?ozon(e)?\\.ru$",
+      "regexp:^(.+\\.)?wb\\.ru$",
+      "regexp:^(.+\\.)?wildberries\\.ru$",
+      "regexp:^(.+\\.)?kinopoisk\\.ru$",
+      "regexp:^(.+\\.)?alfa.*\\.ru$",
+      "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+      "regexp:^(.+\\.)?lemanapro\\.ru$",
+      "regexp:^(.+\\.)?rutube\\.ru$",
+      "regexp:^(.+\\.)?mts.*\\.ru$",
+      "regexp:^(.+\\.)?dzen.*\\.ru$",
+      "regexp:^(.+\\.)?x5.*\\.ru$",
+      "regexp:^(.+\\.)?beeline\\.ru$",
+      "regexp:^(.+\\.)?megafon\\.ru$",
+      "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+      "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+      "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+      "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
+      "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+      "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
+      "regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+      "domain:stbid.ru",
+      "domain:1c-bitrix.ru",
+      "domain:1c.ru",
+      "domain:1cfresh.com",
+      "domain:1cloud.ru",
+      "domain:1internet.tv",
+      "domain:300.ya.ru",
+      "domain:47news.ru",
+      "domain:4meeting.me",
+      "domain:5ka.ru",
+      "domain:5post.market",
+      "domain:742231.ms.ok.ru",
+      "domain:8ofpsm7zqu.a.trbcdn.net",
+      "domain:a.auth-nsdi.ru",
+      "domain:a.res-nsdi.ru",
+      "domain:abr.ru",
+      "domain:aclub.ru",
+      "domain:adriver.ru",
+      "domain:gov.ru",
+      "domain:aeroflot.ru",
+      "domain:alformacap.com",
+      "domain:alformacapital.com",
+      "domain:ams2-cdn.2gis.com",
+      "domain:auth-nsdi.ru",
+      "domain:auto.ru",
+      "domain:av.ru",
+      "domain:b.auth-nsdi.ru",
+      "domain:b.res-nsdi.ru",
+      "domain:baltbank.ru",
+      "domain:banka-ui.dev",
+      "domain:banki.ru",
+      "domain:bankline.ru",
+      "domain:flocktory.com",
+      "domain:beta-bank.com",
+      "domain:bitrix24.ru",
+      "domain:boosty.to",
+      "domain:max.ru",
+      "domain:bronevik.com",
+      "domain:mail.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:lemanapro.ru",
+      "domain:oversecure.org",
+      "domain:uxfeedback.ru",
+      "domain:serverstats.ru",
+      "domain:serverstats.ru",
+      "domain:cdnsix.vk-com.ru",
+      "domain:speedstream.ru",
+      "domain:chizhik.club",
+      "domain:citydrive.ru",
+      "domain:clstorage.net",
+      "domain:mts.ru",
+      "domain:rzd.ru",
+      "domain:yadro.ru",
+      "domain:credistory.ru",
+      "domain:avito.ru",
+      "domain:csat.ru",
+      "domain:cscampus.ru",
+      "domain:d-assets.2gis.ru",
+      "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
+      "domain:dbo-dengi.online",
+      "domain:dellin.ru",
+      "domain:disk.2gis.com",
+      "domain:dixy.ru",
+      "domain:dnevnik.ru",
+      "domain:dns-shop.ru",
+      "domain:dodopizza.ru",
+      "domain:dom.ru",
+      "domain:domclick.ru",
+      "domain:donationalerts.com",
+      "domain:drweb.ru",
+      "domain:e5.ru",
+      "domain:edadeal.io",
+      "domain:edadeal.ru",
+      "domain:vk.com",
+      "domain:targetads.io",
+      "domain:fastvps.ru",
+      "domain:fb-cdn.premier.one",
+      "domain:finuslugi.ru",
+      "domain:fivepost.ru",
+      "domain:fix-price.com",
+      "domain:gazeta.ru",
+      "domain:gazprombank.tech",
+      "domain:gazprompay.ru",
+      "domain:get4click.ru",
+      "domain:gorodpay.ru",
+      "domain:gpb.ru",
+      "domain:gpbmobile.ru",
+      "domain:gpmdi.ru",
+      "domain:hh.ru",
+      "domain:idx5.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:imgsmail.ru",
+      "domain:investalfabank.com",
+      "domain:iz.ru",
+      "domain:jivo.ru",
+      "domain:jivochat.com",
+      "domain:jivosite.com",
+      "domain:jsons.injector.3ebra.net",
+      "domain:jua5fcnytm.a.trbcdn.net",
+      "domain:jx5.ru",
+      "domain:kaspersky.com",
+      "domain:kaspersky.ru",
+      "domain:kazanexpress.ru",
+      "domain:kommersant.ru",
+      "domain:kp.ru",
+      "domain:krasyar.ru",
+      "domain:krd.ru",
+      "domain:kuper.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:lmru.tech",
+      "domain:magnit-ru.injector.3ebra.net",
+      "domain:magnit.ru",
+      "domain:max.ru",
+      "domain:tinkoff.ru",
+      "domain:megafon.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:memealerts.com",
+      "domain:alfabank.ru",
+      "domain:mirpayonline.ru",
+      "domain:miya-news.online",
+      "domain:mm.ru",
+      "domain:mnogolososya.ru",
+      "domain:moex.com",
+      "domain:mtscdn.ru",
+      "domain:mtsdengi.ru",
+      "domain:myapelsin.ru",
+      "domain:mymts.ru",
+      "domain:netmonet.co",
+      "domain:nspk.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okolo.app",
+      "domain:oneme.ru",
+      "domain:perekrestok.ru",
+      "domain:rutubelist.ru",
+      "domain:pochta.ru",
+      "domain:userapi.com",
+      "domain:psbank.ru",
+      "domain:psblog.ru",
+      "domain:adhigh.net",
+      "domain:qms.ru",
+      "domain:rambler.ru",
+      "domain:skcrtxr.com",
+      "domain:rbc.ru",
+      "domain:receive-sentry.lmru.tech",
+      "domain:res-nsdi.ru",
+      "domain:rostelecom.ru",
+      "domain:rshb.ru",
+      "domain:rt.ru",
+      "domain:rtbcdn.ru",
+      "domain:russiacalling.com",
+      "domain:rustore.ru",
+      "domain:rutubelist.ru",
+      "domain:rzd-bonus.ru",
+      "domain:s3.yandex.net",
+      "domain:sbermarket.ru",
+      "domain:sbermegamarket.ru",
+      "domain:sbermobile.ru",
+      "domain:sbpgpb.ru",
+      "domain:servicepipe.ru",
+      "domain:mts.ru",
+      "domain:sistema-capital.com",
+      "domain:spvb.ru",
+      "domain:avito.ru",
+      "domain:okcdn.ru",
+      "domain:statad.ru",
+      "domain:beeline.ru",
+      "domain:avito.ru",
+      "domain:stats.vk-portal.net",
+      "domain:svoy.academy",
+      "domain:tamtam.chat",
+      "domain:taximaxim.ru",
+      "domain:taxsee.com",
+      "domain:tbank-online.com",
+      "domain:timeweb.cloud",
+      "domain:timeweb.com",
+      "domain:tips.tips",
+      "domain:tns-counter.ru",
+      "domain:tnt-online.ru",
+      "domain:tochka-tech.com",
+      "domain:tochka.com",
+      "domain:top-fwz1.mail.ru",
+      "domain:topdelivery.ru",
+      "domain:yastatic.net",
+      "domain:trbcdn.net",
+      "domain:tsx.x5static.net",
+      "domain:tu-tu.ru",
+      "domain:tutu.ru",
+      "domain:usedesk.ru",
+      "domain:uxfeedback.ru",
+      "domain:vgtrk.ru",
+      "domain:victoria-group.ru",
+      "domain:volnamobile.ru",
+      "domain:wcm.weborama-tech.ru",
+      "domain:web-static.mindbox.ru",
+      "domain:max.ru",
+      "domain:whoosh.bike",
+      "domain:cbonds.ru",
+      "domain:wink.ru",
+      "domain:ws-api.oneme.ru",
+      "domain:vulpine.email",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:cikrf.ru",
+      "domain:magnit.com",
+      "domain:x5.ru",
+      "domain:x5.tech",
+      "domain:yota.ru",
+      "domain:youla-web-static.mrgcdn.ru",
+      "domain:youla.io",
+      "domain:youla.ru",
+      "domain:zentotem.net",
+      "domain:xn----7sb7akeedqd.xn--p1ai",
+      "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
+      "domain:xn--90ab2c.xn--p1ai",
+      "domain:xn--90aifd0aza.site",
+      "domain:xn--b1aew.xn--p1ai"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WifiBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WifiBalancer",
+     "selector": [
+      "proxy"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "reserve"
+    },
+    {
+     "tag": "ReserveBalancer",
+     "selector": [
+      "reserve-out"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "de-shield.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "de-shield.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "de-shield.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   },
+   {
+    "tag": "reserve",
+    "protocol": "loopback",
+    "settings": {
+     "inboundTag": "reserve-in"
+    }
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "proxy",
+    "reserve-out"
+   ]
+  },
+  "remarks": "🇩🇪 ⚡️ Германия"
+ },
+ {
+  "dns": {
+   "servers": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+   ],
+   "queryStrategy": "UseIP"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "inboundTag": [
+      "reserve-in"
+     ],
+     "balancerTag": "ReserveBalancer"
+    },
+    {
+     "domain": [
+      "domain:mtalk.google.com",
+      "domain:push.apple.com",
+      "domain:api.push.apple.com",
+      "domain:push-apple.com.akadns.net",
+      "domain:*-courier.push.apple.com"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "ip": [
+      "17.0.0.0/8"
+     ],
+     "type": "field",
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.by$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tj",
+      "domain:2gis.ua",
+      "domain:2gis.uz",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:ok.ru",
+      "domain:okcdn.ru",
+      "domain:mycdn.me",
+      "full:st-ok-pts.cdn-vk.ru",
+      "full:st-ok.cdn-vk.ru",
+      "domain:ozon.by",
+      "domain:ozon.com",
+      "domain:ozon.com.by",
+      "domain:ozon.com.kz",
+      "domain:ozon.kz",
+      "domain:ozon.ru",
+      "domain:ozon.tm",
+      "domain:ozone.ru",
+      "domain:ozonru.me",
+      "domain:ozonusercontent.com",
+      "domain:geobasket.ru",
+      "domain:paywb.com",
+      "domain:rwb.ru",
+      "domain:wb-basket.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbpay.ru",
+      "domain:wibes.ru",
+      "domain:wildberries.ru",
+      "regexp:^(.+\\.)?mail\\.ru$",
+      "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+      "regexp:^(.+\\.)?vk\\.(com|ru)$",
+      "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+      "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+      "regexp:^(.+\\.)?vtb\\.ru$",
+      "regexp:^(.+\\.)?rzd\\.ru$",
+      "regexp:^(.+\\.)?gosuslugi\\.ru$",
+      "regexp:^(.+\\.)?ozon(e)?\\.ru$",
+      "regexp:^(.+\\.)?wb\\.ru$",
+      "regexp:^(.+\\.)?wildberries\\.ru$",
+      "regexp:^(.+\\.)?kinopoisk\\.ru$",
+      "regexp:^(.+\\.)?alfa.*\\.ru$",
+      "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+      "regexp:^(.+\\.)?lemanapro\\.ru$",
+      "regexp:^(.+\\.)?rutube\\.ru$",
+      "regexp:^(.+\\.)?mts.*\\.ru$",
+      "regexp:^(.+\\.)?dzen.*\\.ru$",
+      "regexp:^(.+\\.)?x5.*\\.ru$",
+      "regexp:^(.+\\.)?beeline\\.ru$",
+      "regexp:^(.+\\.)?megafon\\.ru$",
+      "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+      "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+      "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+      "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
+      "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+      "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
+      "regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+      "domain:stbid.ru",
+      "domain:1c-bitrix.ru",
+      "domain:1c.ru",
+      "domain:1cfresh.com",
+      "domain:1cloud.ru",
+      "domain:1internet.tv",
+      "domain:300.ya.ru",
+      "domain:47news.ru",
+      "domain:4meeting.me",
+      "domain:5ka.ru",
+      "domain:5post.market",
+      "domain:742231.ms.ok.ru",
+      "domain:8ofpsm7zqu.a.trbcdn.net",
+      "domain:a.auth-nsdi.ru",
+      "domain:a.res-nsdi.ru",
+      "domain:abr.ru",
+      "domain:aclub.ru",
+      "domain:adriver.ru",
+      "domain:gov.ru",
+      "domain:aeroflot.ru",
+      "domain:alformacap.com",
+      "domain:alformacapital.com",
+      "domain:ams2-cdn.2gis.com",
+      "domain:auth-nsdi.ru",
+      "domain:auto.ru",
+      "domain:av.ru",
+      "domain:b.auth-nsdi.ru",
+      "domain:b.res-nsdi.ru",
+      "domain:baltbank.ru",
+      "domain:banka-ui.dev",
+      "domain:banki.ru",
+      "domain:bankline.ru",
+      "domain:flocktory.com",
+      "domain:beta-bank.com",
+      "domain:bitrix24.ru",
+      "domain:boosty.to",
+      "domain:max.ru",
+      "domain:bronevik.com",
+      "domain:mail.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:lemanapro.ru",
+      "domain:oversecure.org",
+      "domain:uxfeedback.ru",
+      "domain:serverstats.ru",
+      "domain:serverstats.ru",
+      "domain:cdnsix.vk-com.ru",
+      "domain:speedstream.ru",
+      "domain:chizhik.club",
+      "domain:citydrive.ru",
+      "domain:clstorage.net",
+      "domain:mts.ru",
+      "domain:rzd.ru",
+      "domain:yadro.ru",
+      "domain:credistory.ru",
+      "domain:avito.ru",
+      "domain:csat.ru",
+      "domain:cscampus.ru",
+      "domain:d-assets.2gis.ru",
+      "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
+      "domain:dbo-dengi.online",
+      "domain:dellin.ru",
+      "domain:disk.2gis.com",
+      "domain:dixy.ru",
+      "domain:dnevnik.ru",
+      "domain:dns-shop.ru",
+      "domain:dodopizza.ru",
+      "domain:dom.ru",
+      "domain:domclick.ru",
+      "domain:donationalerts.com",
+      "domain:drweb.ru",
+      "domain:e5.ru",
+      "domain:edadeal.io",
+      "domain:edadeal.ru",
+      "domain:vk.com",
+      "domain:targetads.io",
+      "domain:fastvps.ru",
+      "domain:fb-cdn.premier.one",
+      "domain:finuslugi.ru",
+      "domain:fivepost.ru",
+      "domain:fix-price.com",
+      "domain:gazeta.ru",
+      "domain:gazprombank.tech",
+      "domain:gazprompay.ru",
+      "domain:get4click.ru",
+      "domain:gorodpay.ru",
+      "domain:gpb.ru",
+      "domain:gpbmobile.ru",
+      "domain:gpmdi.ru",
+      "domain:hh.ru",
+      "domain:idx5.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:imgsmail.ru",
+      "domain:investalfabank.com",
+      "domain:iz.ru",
+      "domain:jivo.ru",
+      "domain:jivochat.com",
+      "domain:jivosite.com",
+      "domain:jsons.injector.3ebra.net",
+      "domain:jua5fcnytm.a.trbcdn.net",
+      "domain:jx5.ru",
+      "domain:kaspersky.com",
+      "domain:kaspersky.ru",
+      "domain:kazanexpress.ru",
+      "domain:kommersant.ru",
+      "domain:kp.ru",
+      "domain:krasyar.ru",
+      "domain:krd.ru",
+      "domain:kuper.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:lmru.tech",
+      "domain:magnit-ru.injector.3ebra.net",
+      "domain:magnit.ru",
+      "domain:max.ru",
+      "domain:tinkoff.ru",
+      "domain:megafon.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:memealerts.com",
+      "domain:alfabank.ru",
+      "domain:mirpayonline.ru",
+      "domain:miya-news.online",
+      "domain:mm.ru",
+      "domain:mnogolososya.ru",
+      "domain:moex.com",
+      "domain:mtscdn.ru",
+      "domain:mtsdengi.ru",
+      "domain:myapelsin.ru",
+      "domain:mymts.ru",
+      "domain:netmonet.co",
+      "domain:nspk.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okolo.app",
+      "domain:oneme.ru",
+      "domain:perekrestok.ru",
+      "domain:rutubelist.ru",
+      "domain:pochta.ru",
+      "domain:userapi.com",
+      "domain:psbank.ru",
+      "domain:psblog.ru",
+      "domain:adhigh.net",
+      "domain:qms.ru",
+      "domain:rambler.ru",
+      "domain:skcrtxr.com",
+      "domain:rbc.ru",
+      "domain:receive-sentry.lmru.tech",
+      "domain:res-nsdi.ru",
+      "domain:rostelecom.ru",
+      "domain:rshb.ru",
+      "domain:rt.ru",
+      "domain:rtbcdn.ru",
+      "domain:russiacalling.com",
+      "domain:rustore.ru",
+      "domain:rutubelist.ru",
+      "domain:rzd-bonus.ru",
+      "domain:s3.yandex.net",
+      "domain:sbermarket.ru",
+      "domain:sbermegamarket.ru",
+      "domain:sbermobile.ru",
+      "domain:sbpgpb.ru",
+      "domain:servicepipe.ru",
+      "domain:mts.ru",
+      "domain:sistema-capital.com",
+      "domain:spvb.ru",
+      "domain:avito.ru",
+      "domain:okcdn.ru",
+      "domain:statad.ru",
+      "domain:beeline.ru",
+      "domain:avito.ru",
+      "domain:stats.vk-portal.net",
+      "domain:svoy.academy",
+      "domain:tamtam.chat",
+      "domain:taximaxim.ru",
+      "domain:taxsee.com",
+      "domain:tbank-online.com",
+      "domain:timeweb.cloud",
+      "domain:timeweb.com",
+      "domain:tips.tips",
+      "domain:tns-counter.ru",
+      "domain:tnt-online.ru",
+      "domain:tochka-tech.com",
+      "domain:tochka.com",
+      "domain:top-fwz1.mail.ru",
+      "domain:topdelivery.ru",
+      "domain:yastatic.net",
+      "domain:trbcdn.net",
+      "domain:tsx.x5static.net",
+      "domain:tu-tu.ru",
+      "domain:tutu.ru",
+      "domain:usedesk.ru",
+      "domain:uxfeedback.ru",
+      "domain:vgtrk.ru",
+      "domain:victoria-group.ru",
+      "domain:volnamobile.ru",
+      "domain:wcm.weborama-tech.ru",
+      "domain:web-static.mindbox.ru",
+      "domain:max.ru",
+      "domain:whoosh.bike",
+      "domain:cbonds.ru",
+      "domain:wink.ru",
+      "domain:ws-api.oneme.ru",
+      "domain:vulpine.email",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:cikrf.ru",
+      "domain:magnit.com",
+      "domain:x5.ru",
+      "domain:x5.tech",
+      "domain:yota.ru",
+      "domain:youla-web-static.mrgcdn.ru",
+      "domain:youla.io",
+      "domain:youla.ru",
+      "domain:zentotem.net",
+      "domain:xn----7sb7akeedqd.xn--p1ai",
+      "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
+      "domain:xn--90ab2c.xn--p1ai",
+      "domain:xn--90aifd0aza.site",
+      "domain:xn--b1aew.xn--p1ai"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WifiBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WifiBalancer",
+     "selector": [
+      "proxy"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "reserve"
+    },
+    {
+     "tag": "ReserveBalancer",
+     "selector": [
+      "reserve-out"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "nl-3.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "nl-3.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "nl-3.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   },
+   {
+    "tag": "reserve",
+    "protocol": "loopback",
+    "settings": {
+     "inboundTag": "reserve-in"
+    }
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "proxy",
+    "reserve-out"
+   ]
+  },
+  "remarks": "🇳🇱 ⚡️ Нидерланды"
+ },
+ {
+  "dns": {
+   "servers": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+   ],
+   "queryStrategy": "UseIP"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "inboundTag": [
+      "reserve-in"
+     ],
+     "balancerTag": "ReserveBalancer"
+    },
+    {
+     "domain": [
+      "domain:mtalk.google.com",
+      "domain:push.apple.com",
+      "domain:api.push.apple.com",
+      "domain:push-apple.com.akadns.net",
+      "domain:*-courier.push.apple.com"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "ip": [
+      "17.0.0.0/8"
+     ],
+     "type": "field",
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.by$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tj",
+      "domain:2gis.ua",
+      "domain:2gis.uz",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:ok.ru",
+      "domain:okcdn.ru",
+      "domain:mycdn.me",
+      "full:st-ok-pts.cdn-vk.ru",
+      "full:st-ok.cdn-vk.ru",
+      "domain:ozon.by",
+      "domain:ozon.com",
+      "domain:ozon.com.by",
+      "domain:ozon.com.kz",
+      "domain:ozon.kz",
+      "domain:ozon.ru",
+      "domain:ozon.tm",
+      "domain:ozone.ru",
+      "domain:ozonru.me",
+      "domain:ozonusercontent.com",
+      "domain:geobasket.ru",
+      "domain:paywb.com",
+      "domain:rwb.ru",
+      "domain:wb-basket.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbpay.ru",
+      "domain:wibes.ru",
+      "domain:wildberries.ru",
+      "regexp:^(.+\\.)?mail\\.ru$",
+      "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+      "regexp:^(.+\\.)?vk\\.(com|ru)$",
+      "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+      "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+      "regexp:^(.+\\.)?vtb\\.ru$",
+      "regexp:^(.+\\.)?rzd\\.ru$",
+      "regexp:^(.+\\.)?gosuslugi\\.ru$",
+      "regexp:^(.+\\.)?ozon(e)?\\.ru$",
+      "regexp:^(.+\\.)?wb\\.ru$",
+      "regexp:^(.+\\.)?wildberries\\.ru$",
+      "regexp:^(.+\\.)?kinopoisk\\.ru$",
+      "regexp:^(.+\\.)?alfa.*\\.ru$",
+      "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+      "regexp:^(.+\\.)?lemanapro\\.ru$",
+      "regexp:^(.+\\.)?rutube\\.ru$",
+      "regexp:^(.+\\.)?mts.*\\.ru$",
+      "regexp:^(.+\\.)?dzen.*\\.ru$",
+      "regexp:^(.+\\.)?x5.*\\.ru$",
+      "regexp:^(.+\\.)?beeline\\.ru$",
+      "regexp:^(.+\\.)?megafon\\.ru$",
+      "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+      "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+      "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+      "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
+      "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+      "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
+      "regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+      "domain:stbid.ru",
+      "domain:1c-bitrix.ru",
+      "domain:1c.ru",
+      "domain:1cfresh.com",
+      "domain:1cloud.ru",
+      "domain:1internet.tv",
+      "domain:300.ya.ru",
+      "domain:47news.ru",
+      "domain:4meeting.me",
+      "domain:5ka.ru",
+      "domain:5post.market",
+      "domain:742231.ms.ok.ru",
+      "domain:8ofpsm7zqu.a.trbcdn.net",
+      "domain:a.auth-nsdi.ru",
+      "domain:a.res-nsdi.ru",
+      "domain:abr.ru",
+      "domain:aclub.ru",
+      "domain:adriver.ru",
+      "domain:gov.ru",
+      "domain:aeroflot.ru",
+      "domain:alformacap.com",
+      "domain:alformacapital.com",
+      "domain:ams2-cdn.2gis.com",
+      "domain:auth-nsdi.ru",
+      "domain:auto.ru",
+      "domain:av.ru",
+      "domain:b.auth-nsdi.ru",
+      "domain:b.res-nsdi.ru",
+      "domain:baltbank.ru",
+      "domain:banka-ui.dev",
+      "domain:banki.ru",
+      "domain:bankline.ru",
+      "domain:flocktory.com",
+      "domain:beta-bank.com",
+      "domain:bitrix24.ru",
+      "domain:boosty.to",
+      "domain:max.ru",
+      "domain:bronevik.com",
+      "domain:mail.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:lemanapro.ru",
+      "domain:oversecure.org",
+      "domain:uxfeedback.ru",
+      "domain:serverstats.ru",
+      "domain:serverstats.ru",
+      "domain:cdnsix.vk-com.ru",
+      "domain:speedstream.ru",
+      "domain:chizhik.club",
+      "domain:citydrive.ru",
+      "domain:clstorage.net",
+      "domain:mts.ru",
+      "domain:rzd.ru",
+      "domain:yadro.ru",
+      "domain:credistory.ru",
+      "domain:avito.ru",
+      "domain:csat.ru",
+      "domain:cscampus.ru",
+      "domain:d-assets.2gis.ru",
+      "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
+      "domain:dbo-dengi.online",
+      "domain:dellin.ru",
+      "domain:disk.2gis.com",
+      "domain:dixy.ru",
+      "domain:dnevnik.ru",
+      "domain:dns-shop.ru",
+      "domain:dodopizza.ru",
+      "domain:dom.ru",
+      "domain:domclick.ru",
+      "domain:donationalerts.com",
+      "domain:drweb.ru",
+      "domain:e5.ru",
+      "domain:edadeal.io",
+      "domain:edadeal.ru",
+      "domain:vk.com",
+      "domain:targetads.io",
+      "domain:fastvps.ru",
+      "domain:fb-cdn.premier.one",
+      "domain:finuslugi.ru",
+      "domain:fivepost.ru",
+      "domain:fix-price.com",
+      "domain:gazeta.ru",
+      "domain:gazprombank.tech",
+      "domain:gazprompay.ru",
+      "domain:get4click.ru",
+      "domain:gorodpay.ru",
+      "domain:gpb.ru",
+      "domain:gpbmobile.ru",
+      "domain:gpmdi.ru",
+      "domain:hh.ru",
+      "domain:idx5.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:imgsmail.ru",
+      "domain:investalfabank.com",
+      "domain:iz.ru",
+      "domain:jivo.ru",
+      "domain:jivochat.com",
+      "domain:jivosite.com",
+      "domain:jsons.injector.3ebra.net",
+      "domain:jua5fcnytm.a.trbcdn.net",
+      "domain:jx5.ru",
+      "domain:kaspersky.com",
+      "domain:kaspersky.ru",
+      "domain:kazanexpress.ru",
+      "domain:kommersant.ru",
+      "domain:kp.ru",
+      "domain:krasyar.ru",
+      "domain:krd.ru",
+      "domain:kuper.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:lmru.tech",
+      "domain:magnit-ru.injector.3ebra.net",
+      "domain:magnit.ru",
+      "domain:max.ru",
+      "domain:tinkoff.ru",
+      "domain:megafon.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:memealerts.com",
+      "domain:alfabank.ru",
+      "domain:mirpayonline.ru",
+      "domain:miya-news.online",
+      "domain:mm.ru",
+      "domain:mnogolososya.ru",
+      "domain:moex.com",
+      "domain:mtscdn.ru",
+      "domain:mtsdengi.ru",
+      "domain:myapelsin.ru",
+      "domain:mymts.ru",
+      "domain:netmonet.co",
+      "domain:nspk.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okolo.app",
+      "domain:oneme.ru",
+      "domain:perekrestok.ru",
+      "domain:rutubelist.ru",
+      "domain:pochta.ru",
+      "domain:userapi.com",
+      "domain:psbank.ru",
+      "domain:psblog.ru",
+      "domain:adhigh.net",
+      "domain:qms.ru",
+      "domain:rambler.ru",
+      "domain:skcrtxr.com",
+      "domain:rbc.ru",
+      "domain:receive-sentry.lmru.tech",
+      "domain:res-nsdi.ru",
+      "domain:rostelecom.ru",
+      "domain:rshb.ru",
+      "domain:rt.ru",
+      "domain:rtbcdn.ru",
+      "domain:russiacalling.com",
+      "domain:rustore.ru",
+      "domain:rutubelist.ru",
+      "domain:rzd-bonus.ru",
+      "domain:s3.yandex.net",
+      "domain:sbermarket.ru",
+      "domain:sbermegamarket.ru",
+      "domain:sbermobile.ru",
+      "domain:sbpgpb.ru",
+      "domain:servicepipe.ru",
+      "domain:mts.ru",
+      "domain:sistema-capital.com",
+      "domain:spvb.ru",
+      "domain:avito.ru",
+      "domain:okcdn.ru",
+      "domain:statad.ru",
+      "domain:beeline.ru",
+      "domain:avito.ru",
+      "domain:stats.vk-portal.net",
+      "domain:svoy.academy",
+      "domain:tamtam.chat",
+      "domain:taximaxim.ru",
+      "domain:taxsee.com",
+      "domain:tbank-online.com",
+      "domain:timeweb.cloud",
+      "domain:timeweb.com",
+      "domain:tips.tips",
+      "domain:tns-counter.ru",
+      "domain:tnt-online.ru",
+      "domain:tochka-tech.com",
+      "domain:tochka.com",
+      "domain:top-fwz1.mail.ru",
+      "domain:topdelivery.ru",
+      "domain:yastatic.net",
+      "domain:trbcdn.net",
+      "domain:tsx.x5static.net",
+      "domain:tu-tu.ru",
+      "domain:tutu.ru",
+      "domain:usedesk.ru",
+      "domain:uxfeedback.ru",
+      "domain:vgtrk.ru",
+      "domain:victoria-group.ru",
+      "domain:volnamobile.ru",
+      "domain:wcm.weborama-tech.ru",
+      "domain:web-static.mindbox.ru",
+      "domain:max.ru",
+      "domain:whoosh.bike",
+      "domain:cbonds.ru",
+      "domain:wink.ru",
+      "domain:ws-api.oneme.ru",
+      "domain:vulpine.email",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:cikrf.ru",
+      "domain:magnit.com",
+      "domain:x5.ru",
+      "domain:x5.tech",
+      "domain:yota.ru",
+      "domain:youla-web-static.mrgcdn.ru",
+      "domain:youla.io",
+      "domain:youla.ru",
+      "domain:zentotem.net",
+      "domain:xn----7sb7akeedqd.xn--p1ai",
+      "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
+      "domain:xn--90ab2c.xn--p1ai",
+      "domain:xn--90aifd0aza.site",
+      "domain:xn--b1aew.xn--p1ai"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WifiBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WifiBalancer",
+     "selector": [
+      "proxy"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "reserve"
+    },
+    {
+     "tag": "ReserveBalancer",
+     "selector": [
+      "reserve-out"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "fi.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fi.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "fi.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   },
+   {
+    "tag": "reserve",
+    "protocol": "loopback",
+    "settings": {
+     "inboundTag": "reserve-in"
+    }
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "proxy",
+    "reserve-out"
+   ]
+  },
+  "remarks": "🇫🇮 ⚡️ Финляндия"
+ },
+ {
+  "dns": {
+   "servers": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+   ],
+   "queryStrategy": "UseIP"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "inboundTag": [
+      "reserve-in"
+     ],
+     "balancerTag": "ReserveBalancer"
+    },
+    {
+     "domain": [
+      "domain:mtalk.google.com",
+      "domain:push.apple.com",
+      "domain:api.push.apple.com",
+      "domain:push-apple.com.akadns.net",
+      "domain:*-courier.push.apple.com"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "ip": [
+      "17.0.0.0/8"
+     ],
+     "type": "field",
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.by$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tj",
+      "domain:2gis.ua",
+      "domain:2gis.uz",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:ok.ru",
+      "domain:okcdn.ru",
+      "domain:mycdn.me",
+      "full:st-ok-pts.cdn-vk.ru",
+      "full:st-ok.cdn-vk.ru",
+      "domain:ozon.by",
+      "domain:ozon.com",
+      "domain:ozon.com.by",
+      "domain:ozon.com.kz",
+      "domain:ozon.kz",
+      "domain:ozon.ru",
+      "domain:ozon.tm",
+      "domain:ozone.ru",
+      "domain:ozonru.me",
+      "domain:ozonusercontent.com",
+      "domain:geobasket.ru",
+      "domain:paywb.com",
+      "domain:rwb.ru",
+      "domain:wb-basket.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbpay.ru",
+      "domain:wibes.ru",
+      "domain:wildberries.ru",
+      "regexp:^(.+\\.)?mail\\.ru$",
+      "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+      "regexp:^(.+\\.)?vk\\.(com|ru)$",
+      "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+      "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+      "regexp:^(.+\\.)?vtb\\.ru$",
+      "regexp:^(.+\\.)?rzd\\.ru$",
+      "regexp:^(.+\\.)?gosuslugi\\.ru$",
+      "regexp:^(.+\\.)?ozon(e)?\\.ru$",
+      "regexp:^(.+\\.)?wb\\.ru$",
+      "regexp:^(.+\\.)?wildberries\\.ru$",
+      "regexp:^(.+\\.)?kinopoisk\\.ru$",
+      "regexp:^(.+\\.)?alfa.*\\.ru$",
+      "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+      "regexp:^(.+\\.)?lemanapro\\.ru$",
+      "regexp:^(.+\\.)?rutube\\.ru$",
+      "regexp:^(.+\\.)?mts.*\\.ru$",
+      "regexp:^(.+\\.)?dzen.*\\.ru$",
+      "regexp:^(.+\\.)?x5.*\\.ru$",
+      "regexp:^(.+\\.)?beeline\\.ru$",
+      "regexp:^(.+\\.)?megafon\\.ru$",
+      "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+      "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+      "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+      "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
+      "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+      "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
+      "regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+      "domain:stbid.ru",
+      "domain:1c-bitrix.ru",
+      "domain:1c.ru",
+      "domain:1cfresh.com",
+      "domain:1cloud.ru",
+      "domain:1internet.tv",
+      "domain:300.ya.ru",
+      "domain:47news.ru",
+      "domain:4meeting.me",
+      "domain:5ka.ru",
+      "domain:5post.market",
+      "domain:742231.ms.ok.ru",
+      "domain:8ofpsm7zqu.a.trbcdn.net",
+      "domain:a.auth-nsdi.ru",
+      "domain:a.res-nsdi.ru",
+      "domain:abr.ru",
+      "domain:aclub.ru",
+      "domain:adriver.ru",
+      "domain:gov.ru",
+      "domain:aeroflot.ru",
+      "domain:alformacap.com",
+      "domain:alformacapital.com",
+      "domain:ams2-cdn.2gis.com",
+      "domain:auth-nsdi.ru",
+      "domain:auto.ru",
+      "domain:av.ru",
+      "domain:b.auth-nsdi.ru",
+      "domain:b.res-nsdi.ru",
+      "domain:baltbank.ru",
+      "domain:banka-ui.dev",
+      "domain:banki.ru",
+      "domain:bankline.ru",
+      "domain:flocktory.com",
+      "domain:beta-bank.com",
+      "domain:bitrix24.ru",
+      "domain:boosty.to",
+      "domain:max.ru",
+      "domain:bronevik.com",
+      "domain:mail.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:lemanapro.ru",
+      "domain:oversecure.org",
+      "domain:uxfeedback.ru",
+      "domain:serverstats.ru",
+      "domain:serverstats.ru",
+      "domain:cdnsix.vk-com.ru",
+      "domain:speedstream.ru",
+      "domain:chizhik.club",
+      "domain:citydrive.ru",
+      "domain:clstorage.net",
+      "domain:mts.ru",
+      "domain:rzd.ru",
+      "domain:yadro.ru",
+      "domain:credistory.ru",
+      "domain:avito.ru",
+      "domain:csat.ru",
+      "domain:cscampus.ru",
+      "domain:d-assets.2gis.ru",
+      "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
+      "domain:dbo-dengi.online",
+      "domain:dellin.ru",
+      "domain:disk.2gis.com",
+      "domain:dixy.ru",
+      "domain:dnevnik.ru",
+      "domain:dns-shop.ru",
+      "domain:dodopizza.ru",
+      "domain:dom.ru",
+      "domain:domclick.ru",
+      "domain:donationalerts.com",
+      "domain:drweb.ru",
+      "domain:e5.ru",
+      "domain:edadeal.io",
+      "domain:edadeal.ru",
+      "domain:vk.com",
+      "domain:targetads.io",
+      "domain:fastvps.ru",
+      "domain:fb-cdn.premier.one",
+      "domain:finuslugi.ru",
+      "domain:fivepost.ru",
+      "domain:fix-price.com",
+      "domain:gazeta.ru",
+      "domain:gazprombank.tech",
+      "domain:gazprompay.ru",
+      "domain:get4click.ru",
+      "domain:gorodpay.ru",
+      "domain:gpb.ru",
+      "domain:gpbmobile.ru",
+      "domain:gpmdi.ru",
+      "domain:hh.ru",
+      "domain:idx5.ru",
+      "domain:cdn-tinkoff.ru",
+      "domain:imgsmail.ru",
+      "domain:investalfabank.com",
+      "domain:iz.ru",
+      "domain:jivo.ru",
+      "domain:jivochat.com",
+      "domain:jivosite.com",
+      "domain:jsons.injector.3ebra.net",
+      "domain:jua5fcnytm.a.trbcdn.net",
+      "domain:jx5.ru",
+      "domain:kaspersky.com",
+      "domain:kaspersky.ru",
+      "domain:kazanexpress.ru",
+      "domain:kommersant.ru",
+      "domain:kp.ru",
+      "domain:krasyar.ru",
+      "domain:krd.ru",
+      "domain:kuper.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:lmru.tech",
+      "domain:magnit-ru.injector.3ebra.net",
+      "domain:magnit.ru",
+      "domain:max.ru",
+      "domain:tinkoff.ru",
+      "domain:megafon.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:memealerts.com",
+      "domain:alfabank.ru",
+      "domain:mirpayonline.ru",
+      "domain:miya-news.online",
+      "domain:mm.ru",
+      "domain:mnogolososya.ru",
+      "domain:moex.com",
+      "domain:mtscdn.ru",
+      "domain:mtsdengi.ru",
+      "domain:myapelsin.ru",
+      "domain:mymts.ru",
+      "domain:netmonet.co",
+      "domain:nspk.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okolo.app",
+      "domain:oneme.ru",
+      "domain:perekrestok.ru",
+      "domain:rutubelist.ru",
+      "domain:pochta.ru",
+      "domain:userapi.com",
+      "domain:psbank.ru",
+      "domain:psblog.ru",
+      "domain:adhigh.net",
+      "domain:qms.ru",
+      "domain:rambler.ru",
+      "domain:skcrtxr.com",
+      "domain:rbc.ru",
+      "domain:receive-sentry.lmru.tech",
+      "domain:res-nsdi.ru",
+      "domain:rostelecom.ru",
+      "domain:rshb.ru",
+      "domain:rt.ru",
+      "domain:rtbcdn.ru",
+      "domain:russiacalling.com",
+      "domain:rustore.ru",
+      "domain:rutubelist.ru",
+      "domain:rzd-bonus.ru",
+      "domain:s3.yandex.net",
+      "domain:sbermarket.ru",
+      "domain:sbermegamarket.ru",
+      "domain:sbermobile.ru",
+      "domain:sbpgpb.ru",
+      "domain:servicepipe.ru",
+      "domain:mts.ru",
+      "domain:sistema-capital.com",
+      "domain:spvb.ru",
+      "domain:avito.ru",
+      "domain:okcdn.ru",
+      "domain:statad.ru",
+      "domain:beeline.ru",
+      "domain:avito.ru",
+      "domain:stats.vk-portal.net",
+      "domain:svoy.academy",
+      "domain:tamtam.chat",
+      "domain:taximaxim.ru",
+      "domain:taxsee.com",
+      "domain:tbank-online.com",
+      "domain:timeweb.cloud",
+      "domain:timeweb.com",
+      "domain:tips.tips",
+      "domain:tns-counter.ru",
+      "domain:tnt-online.ru",
+      "domain:tochka-tech.com",
+      "domain:tochka.com",
+      "domain:top-fwz1.mail.ru",
+      "domain:topdelivery.ru",
+      "domain:yastatic.net",
+      "domain:trbcdn.net",
+      "domain:tsx.x5static.net",
+      "domain:tu-tu.ru",
+      "domain:tutu.ru",
+      "domain:usedesk.ru",
+      "domain:uxfeedback.ru",
+      "domain:vgtrk.ru",
+      "domain:victoria-group.ru",
+      "domain:volnamobile.ru",
+      "domain:wcm.weborama-tech.ru",
+      "domain:web-static.mindbox.ru",
+      "domain:max.ru",
+      "domain:whoosh.bike",
+      "domain:cbonds.ru",
+      "domain:wink.ru",
+      "domain:ws-api.oneme.ru",
+      "domain:vulpine.email",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:cikrf.ru",
+      "domain:magnit.com",
+      "domain:x5.ru",
+      "domain:x5.tech",
+      "domain:yota.ru",
+      "domain:youla-web-static.mrgcdn.ru",
+      "domain:youla.io",
+      "domain:youla.ru",
+      "domain:zentotem.net",
+      "domain:xn----7sb7akeedqd.xn--p1ai",
+      "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
+      "domain:xn--90ab2c.xn--p1ai",
+      "domain:xn--90aifd0aza.site",
+      "domain:xn--b1aew.xn--p1ai"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WifiBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WifiBalancer",
+     "selector": [
+      "proxy"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "reserve"
+    },
+    {
+     "tag": "ReserveBalancer",
+     "selector": [
+      "reserve-out"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "pl.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "pl.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "reserve-out",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "route.extra-solutions.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": "xtls-rprx-vision"
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "tcp",
+     "tcpSettings": {},
+     "security": "reality",
+     "realitySettings": {
+      "serverName": "pl.extra-solutions.ru",
+      "publicKey": "HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s",
+      "shortId": "a1b2c3d4b5",
+      "fingerprint": "firefox"
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   },
+   {
+    "tag": "reserve",
+    "protocol": "loopback",
+    "settings": {
+     "inboundTag": "reserve-in"
+    }
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "proxy",
+    "reserve-out"
+   ]
+  },
+  "remarks": "🇵🇱 ⚡️ Польша"
+ },
+ {
+  "dns": {
+   "servers": [
+    {
+     "port": 53,
+     "address": "77.88.8.8",
+     "domains": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.рф$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:vk.com",
+      "domain:userapi.com",
+      "domain:mycdn.me",
+      "domain:my.com",
+      "domain:mradx.net",
+      "domain:yandex.net",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net"
+     ],
+     "skipFallback": true
+    },
+    "https://1.1.1.1/dns-query",
+    "1.1.1.1"
+   ],
+   "disableCache": false,
+   "queryStrategy": "UseIPv4"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:^(?:pptest|sun[0-9]+-[0-9]+)\\.userapi\\.com$",
+      "domain:21-school.ru",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tech",
+      "domain:2gis.tj",
+      "domain:2gis.uz",
+      "domain:2x2tv.ru",
+      "domain:5ka.ru",
+      "domain:accesspoint.uz",
+      "domain:afisha.ru",
+      "domain:alfabank.ru",
+      "domain:auto.ru",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:beru.ru",
+      "domain:chizhik.ru",
+      "domain:cian.ru",
+      "domain:citydrive.ru",
+      "domain:cloud.ru",
+      "domain:cloudru.cn",
+      "domain:cplsb.ru",
+      "domain:ctc.ru",
+      "domain:digitalaccess.ru",
+      "domain:domashny.ru",
+      "domain:dzen.ru",
+      "domain:eaptechka.online",
+      "domain:eapteka.ru",
+      "domain:friday.ru",
+      "domain:gazeta.ru",
+      "domain:getsynapse.io",
+      "domain:giga.chat",
+      "domain:gismeteo.com",
+      "domain:gismeteo.ru",
+      "domain:gitverse.ru",
+      "domain:gosuslugi.ru",
+      "domain:gov.ru",
+      "domain:government.ru",
+      "domain:gpmd.ru",
+      "domain:gu-st.ru",
+      "domain:headhunter.ru",
+      "domain:hh.ru",
+      "domain:id.ru",
+      "domain:ivi.ru",
+      "domain:izbirkom.ru",
+      "domain:jivo.chat",
+      "domain:jivo.ru",
+      "domain:jivochat.co.in",
+      "domain:jivochat.co.za",
+      "domain:jivochat.com",
+      "domain:jivochat.com.br",
+      "domain:jivochat.com.co",
+      "domain:jivochat.com.pe",
+      "domain:jivochat.com.tr",
+      "domain:jivochat.de",
+      "domain:jivochat.es",
+      "domain:jivochat.ng",
+      "domain:jivochat.ru",
+      "domain:jivosite.com",
+      "domain:jivosite.ru",
+      "domain:kinopoisk.ru",
+      "domain:kion.ru",
+      "domain:kp.ru",
+      "domain:kremlin.ru",
+      "domain:kuper.ru",
+      "domain:lamoda.ru",
+      "domain:lemanapro.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:litres.ru",
+      "domain:magnit-market.ru",
+      "domain:magnit.ru",
+      "domain:mail.ru",
+      "domain:max.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:mts-tv.ru",
+      "domain:mts.ru",
+      "domain:neon.click",
+      "domain:ntv.ru",
+      "domain:ok.ru",
+      "domain:okko.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okkoapi.tv",
+      "domain:otello.ru",
+      "domain:ottplay.ru",
+      "domain:ozon.ru",
+      "domain:ozone.ru",
+      "domain:payecom.ru",
+      "domain:perekrestok.ru",
+      "domain:platiecom.ru",
+      "domain:playfamily.ru",
+      "domain:pochta.ru",
+      "domain:premier.one",
+      "domain:pyaterochka.ru",
+      "domain:rambler.ru",
+      "domain:rbc.ru",
+      "domain:restnproducts.ru",
+      "domain:rutube.ru",
+      "domain:rzd.ru",
+      "domain:samokat.ru",
+      "domain:sbrf.ru",
+      "domain:spasibo.digital",
+      "domain:spasibo.market",
+      "domain:spasibobonus.ru",
+      "domain:spasibosb.ru",
+      "domain:t2.ru",
+      "domain:tnt-online.ru",
+      "domain:tutu.ru",
+      "domain:vi.ru",
+      "domain:vk-portal.net",
+      "domain:vk.com",
+      "domain:vk.ru",
+      "domain:vkusvill.ru",
+      "domain:vseinstrumenty.ru",
+      "domain:vtb.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbstatic.net",
+      "domain:wildberries.by",
+      "domain:wildberries.ru",
+      "domain:wink.ru",
+      "domain:x5.ru",
+      "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
+      "domain:ya.ru",
+      "domain:yandex.com",
+      "domain:yandex.net",
+      "domain:yandex.ru",
+      "domain:yandexcloud.net",
+      "domain:yandexcloud.ru",
+      "domain:yappy.ru",
+      "domain:yastatic.net",
+      "domain:zarplata.ru",
+      "domain:zvuk-b2b.com",
+      "domain:zvuk.com",
+      "full:a.auth-nsdi.ru",
+      "full:a.res-nsdi.ru",
+      "full:b.auth-nsdi.ru",
+      "full:b.res-nsdi.ru",
+      "full:m.47news.ru",
+      "full:moskva.taximaxim.ru",
+      "full:myschool.mosreg.ru",
+      "full:pic.rutubelist.ru",
+      "full:r0.mradx.net",
+      "full:receive-sentry.lmru.tech",
+      "full:school.mos.ru",
+      "full:st-ok.cdn-vk.ru",
+      "full:st.okcdn.ru",
+      "full:wink.rt.ru",
+      "full:ws-api.oneme.ru",
+      "full:www.cikrf.ru"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "balancerTag": "WhitelistBalancer"
+    }
+   ],
+   "balancers": [
+    {
+     "tag": "WhitelistBalancer",
+     "selector": [
+      "bypass"
+     ],
+     "strategy": {
+      "type": "leastLoad",
+      "settings": {
+       "maxRTT": "800ms",
+       "expected": 5,
+       "baselines": [
+        "200ms",
+        "400ms"
+       ],
+       "tolerance": 0.1
+      }
+     },
+     "fallbackTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "bypass",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "me.nehtar.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "ws",
+     "wsSettings": {
+      "path": "/v1/data/sync/",
+      "host": "me.nehtar.ru",
+      "headers": {
+       "X-Whitelist-Header": "d1592b00-bf65-11f1-8430-49e5fe8cad53"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "me.nehtar.ru",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "bypass-2",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "static.re-all.app",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "ws",
+     "wsSettings": {
+      "path": "/v1/data/sync/",
+      "host": "static.re-all.app",
+      "headers": {
+       "X-Whitelist-Header": "2398c250-f872-11f1-bad0-fb8980e36b22"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "static.re-all.app",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "bypass-3",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "91.215.42.63",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "xhttp",
+     "xhttpSettings": {
+      "mode": "packet-up",
+      "host": "me.nehtar.ru",
+      "path": "/api/users/loadChunk/",
+      "extra": {
+       "xmux": {
+        "cMaxLifetimeMs": 0,
+        "cMaxReuseTimes": "36-96",
+        "maxConcurrency": "8-32",
+        "maxConnections": 0,
+        "hMaxRequestTimes": "320-640",
+        "hMaxReusableSecs": "720-1800"
+       },
+       "seqKey": "id",
+       "headers": {
+        "X-Whitelist-Header": "d1592b00-bf65-11f1-8430-49e5fe8cad53"
+       },
+       "sessionKey": "auth",
+       "noSSEHeader": true,
+       "xPaddingKey": "xss",
+       "seqPlacement": "query",
+       "sessionIDKey": "auth",
+       "uplinkDataKey": "X-Ver",
+       "xPaddingBytes": "100-1000",
+       "sessionIDTable": "alphabet",
+       "xPaddingHeader": "api_v1",
+       "xPaddingMethod": "tokenish",
+       "sessionIDLength": "20",
+       "sessionPlacement": "query",
+       "uplinkHTTPMethod": "GET",
+       "xPaddingObfsMode": true,
+       "xPaddingPlacement": "query",
+       "sessionIDPlacement": "query",
+       "uplinkDataPlacement": "body",
+       "scStreamUpServerSecs": "20-80"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "me.nehtar.ru",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "bypass-4",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "static.re-all.app",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "xhttp",
+     "xhttpSettings": {
+      "mode": "packet-up",
+      "host": "static.re-all.app",
+      "path": "/api/users/loadChunk/",
+      "extra": {
+       "xmux": {
+        "cMaxLifetimeMs": 0,
+        "cMaxReuseTimes": "36-96",
+        "maxConcurrency": "8-32",
+        "maxConnections": 0,
+        "hMaxRequestTimes": "320-640",
+        "hMaxReusableSecs": "720-1800"
+       },
+       "seqKey": "id",
+       "headers": {
+        "X-Whitelist-Header": "2398c250-f872-11f1-bad0-fb8980e36b22"
+       },
+       "sessionKey": "auth",
+       "noSSEHeader": true,
+       "xPaddingKey": "xss",
+       "seqPlacement": "query",
+       "sessionIDKey": "auth",
+       "uplinkDataKey": "X-Ver",
+       "xPaddingBytes": "100-1000",
+       "sessionIDTable": "alphabet",
+       "xPaddingHeader": "api_v1",
+       "xPaddingMethod": "tokenish",
+       "sessionIDLength": "20",
+       "sessionPlacement": "query",
+       "uplinkHTTPMethod": "GET",
+       "xPaddingObfsMode": true,
+       "xPaddingPlacement": "query",
+       "sessionIDPlacement": "query",
+       "uplinkDataPlacement": "body",
+       "scStreamUpServerSecs": "20-80"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "static.re-all.app",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   }
+  ],
+  "burstObservatory": {
+   "pingConfig": {
+    "timeout": "3s",
+    "interval": "120s",
+    "sampling": 1,
+    "destination": "http://www.gstatic.com/generate_204",
+    "connectivity": ""
+   },
+   "subjectSelector": [
+    "bypass"
+   ]
+  },
+  "remarks": "🇸🇴 🏳 Авто-обход"
+ },
+ {
+  "dns": {
+   "servers": [
+    {
+     "port": 53,
+     "address": "77.88.8.8",
+     "domains": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.рф$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:vk.com",
+      "domain:userapi.com",
+      "domain:mycdn.me",
+      "domain:my.com",
+      "domain:mradx.net",
+      "domain:yandex.net",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net"
+     ],
+     "skipFallback": true
+    },
+    "https://1.1.1.1/dns-query",
+    "1.1.1.1"
+   ],
+   "disableCache": false,
+   "queryStrategy": "UseIPv4"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:^(?:pptest|sun[0-9]+-[0-9]+)\\.userapi\\.com$",
+      "domain:21-school.ru",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tech",
+      "domain:2gis.tj",
+      "domain:2gis.uz",
+      "domain:2x2tv.ru",
+      "domain:5ka.ru",
+      "domain:accesspoint.uz",
+      "domain:afisha.ru",
+      "domain:alfabank.ru",
+      "domain:auto.ru",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:beru.ru",
+      "domain:chizhik.ru",
+      "domain:cian.ru",
+      "domain:citydrive.ru",
+      "domain:cloud.ru",
+      "domain:cloudru.cn",
+      "domain:cplsb.ru",
+      "domain:ctc.ru",
+      "domain:digitalaccess.ru",
+      "domain:domashny.ru",
+      "domain:dzen.ru",
+      "domain:eaptechka.online",
+      "domain:eapteka.ru",
+      "domain:friday.ru",
+      "domain:gazeta.ru",
+      "domain:getsynapse.io",
+      "domain:giga.chat",
+      "domain:gismeteo.com",
+      "domain:gismeteo.ru",
+      "domain:gitverse.ru",
+      "domain:gosuslugi.ru",
+      "domain:gov.ru",
+      "domain:government.ru",
+      "domain:gpmd.ru",
+      "domain:gu-st.ru",
+      "domain:headhunter.ru",
+      "domain:hh.ru",
+      "domain:id.ru",
+      "domain:ivi.ru",
+      "domain:izbirkom.ru",
+      "domain:jivo.chat",
+      "domain:jivo.ru",
+      "domain:jivochat.co.in",
+      "domain:jivochat.co.za",
+      "domain:jivochat.com",
+      "domain:jivochat.com.br",
+      "domain:jivochat.com.co",
+      "domain:jivochat.com.pe",
+      "domain:jivochat.com.tr",
+      "domain:jivochat.de",
+      "domain:jivochat.es",
+      "domain:jivochat.ng",
+      "domain:jivochat.ru",
+      "domain:jivosite.com",
+      "domain:jivosite.ru",
+      "domain:kinopoisk.ru",
+      "domain:kion.ru",
+      "domain:kp.ru",
+      "domain:kremlin.ru",
+      "domain:kuper.ru",
+      "domain:lamoda.ru",
+      "domain:lemanapro.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:litres.ru",
+      "domain:magnit-market.ru",
+      "domain:magnit.ru",
+      "domain:mail.ru",
+      "domain:max.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:mts-tv.ru",
+      "domain:mts.ru",
+      "domain:neon.click",
+      "domain:ntv.ru",
+      "domain:ok.ru",
+      "domain:okko.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okkoapi.tv",
+      "domain:otello.ru",
+      "domain:ottplay.ru",
+      "domain:ozon.ru",
+      "domain:ozone.ru",
+      "domain:payecom.ru",
+      "domain:perekrestok.ru",
+      "domain:platiecom.ru",
+      "domain:playfamily.ru",
+      "domain:pochta.ru",
+      "domain:premier.one",
+      "domain:pyaterochka.ru",
+      "domain:rambler.ru",
+      "domain:rbc.ru",
+      "domain:restnproducts.ru",
+      "domain:rutube.ru",
+      "domain:rzd.ru",
+      "domain:samokat.ru",
+      "domain:sbrf.ru",
+      "domain:spasibo.digital",
+      "domain:spasibo.market",
+      "domain:spasibobonus.ru",
+      "domain:spasibosb.ru",
+      "domain:t2.ru",
+      "domain:tnt-online.ru",
+      "domain:tutu.ru",
+      "domain:vi.ru",
+      "domain:vk-portal.net",
+      "domain:vk.com",
+      "domain:vk.ru",
+      "domain:vkusvill.ru",
+      "domain:vseinstrumenty.ru",
+      "domain:vtb.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbstatic.net",
+      "domain:wildberries.by",
+      "domain:wildberries.ru",
+      "domain:wink.ru",
+      "domain:x5.ru",
+      "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
+      "domain:ya.ru",
+      "domain:yandex.com",
+      "domain:yandex.net",
+      "domain:yandex.ru",
+      "domain:yandexcloud.net",
+      "domain:yandexcloud.ru",
+      "domain:yappy.ru",
+      "domain:yastatic.net",
+      "domain:zarplata.ru",
+      "domain:zvuk-b2b.com",
+      "domain:zvuk.com",
+      "full:a.auth-nsdi.ru",
+      "full:a.res-nsdi.ru",
+      "full:b.auth-nsdi.ru",
+      "full:b.res-nsdi.ru",
+      "full:m.47news.ru",
+      "full:moskva.taximaxim.ru",
+      "full:myschool.mosreg.ru",
+      "full:pic.rutubelist.ru",
+      "full:r0.mradx.net",
+      "full:receive-sentry.lmru.tech",
+      "full:school.mos.ru",
+      "full:st-ok.cdn-vk.ru",
+      "full:st.okcdn.ru",
+      "full:wink.rt.ru",
+      "full:ws-api.oneme.ru",
+      "full:www.cikrf.ru"
+     ],
+     "outboundTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "me.nehtar.ru",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "ws",
+     "wsSettings": {
+      "path": "/v1/data/sync/",
+      "host": "me.nehtar.ru",
+      "headers": {
+       "X-Whitelist-Header": "d1592b00-bf65-11f1-8430-49e5fe8cad53"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "me.nehtar.ru",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   }
+  ],
+  "remarks": "🇸🇴 🏳 Обход №1"
+ },
+ {
+  "dns": {
+   "servers": [
+    {
+     "port": 53,
+     "address": "77.88.8.8",
+     "domains": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.рф$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:vk.com",
+      "domain:userapi.com",
+      "domain:mycdn.me",
+      "domain:my.com",
+      "domain:mradx.net",
+      "domain:yandex.net",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net"
+     ],
+     "skipFallback": true
+    },
+    "https://1.1.1.1/dns-query",
+    "1.1.1.1"
+   ],
+   "disableCache": false,
+   "queryStrategy": "UseIPv4"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:^(?:pptest|sun[0-9]+-[0-9]+)\\.userapi\\.com$",
+      "domain:21-school.ru",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tech",
+      "domain:2gis.tj",
+      "domain:2gis.uz",
+      "domain:2x2tv.ru",
+      "domain:5ka.ru",
+      "domain:accesspoint.uz",
+      "domain:afisha.ru",
+      "domain:alfabank.ru",
+      "domain:auto.ru",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:beru.ru",
+      "domain:chizhik.ru",
+      "domain:cian.ru",
+      "domain:citydrive.ru",
+      "domain:cloud.ru",
+      "domain:cloudru.cn",
+      "domain:cplsb.ru",
+      "domain:ctc.ru",
+      "domain:digitalaccess.ru",
+      "domain:domashny.ru",
+      "domain:dzen.ru",
+      "domain:eaptechka.online",
+      "domain:eapteka.ru",
+      "domain:friday.ru",
+      "domain:gazeta.ru",
+      "domain:getsynapse.io",
+      "domain:giga.chat",
+      "domain:gismeteo.com",
+      "domain:gismeteo.ru",
+      "domain:gitverse.ru",
+      "domain:gosuslugi.ru",
+      "domain:gov.ru",
+      "domain:government.ru",
+      "domain:gpmd.ru",
+      "domain:gu-st.ru",
+      "domain:headhunter.ru",
+      "domain:hh.ru",
+      "domain:id.ru",
+      "domain:ivi.ru",
+      "domain:izbirkom.ru",
+      "domain:jivo.chat",
+      "domain:jivo.ru",
+      "domain:jivochat.co.in",
+      "domain:jivochat.co.za",
+      "domain:jivochat.com",
+      "domain:jivochat.com.br",
+      "domain:jivochat.com.co",
+      "domain:jivochat.com.pe",
+      "domain:jivochat.com.tr",
+      "domain:jivochat.de",
+      "domain:jivochat.es",
+      "domain:jivochat.ng",
+      "domain:jivochat.ru",
+      "domain:jivosite.com",
+      "domain:jivosite.ru",
+      "domain:kinopoisk.ru",
+      "domain:kion.ru",
+      "domain:kp.ru",
+      "domain:kremlin.ru",
+      "domain:kuper.ru",
+      "domain:lamoda.ru",
+      "domain:lemanapro.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:litres.ru",
+      "domain:magnit-market.ru",
+      "domain:magnit.ru",
+      "domain:mail.ru",
+      "domain:max.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:mts-tv.ru",
+      "domain:mts.ru",
+      "domain:neon.click",
+      "domain:ntv.ru",
+      "domain:ok.ru",
+      "domain:okko.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okkoapi.tv",
+      "domain:otello.ru",
+      "domain:ottplay.ru",
+      "domain:ozon.ru",
+      "domain:ozone.ru",
+      "domain:payecom.ru",
+      "domain:perekrestok.ru",
+      "domain:platiecom.ru",
+      "domain:playfamily.ru",
+      "domain:pochta.ru",
+      "domain:premier.one",
+      "domain:pyaterochka.ru",
+      "domain:rambler.ru",
+      "domain:rbc.ru",
+      "domain:restnproducts.ru",
+      "domain:rutube.ru",
+      "domain:rzd.ru",
+      "domain:samokat.ru",
+      "domain:sbrf.ru",
+      "domain:spasibo.digital",
+      "domain:spasibo.market",
+      "domain:spasibobonus.ru",
+      "domain:spasibosb.ru",
+      "domain:t2.ru",
+      "domain:tnt-online.ru",
+      "domain:tutu.ru",
+      "domain:vi.ru",
+      "domain:vk-portal.net",
+      "domain:vk.com",
+      "domain:vk.ru",
+      "domain:vkusvill.ru",
+      "domain:vseinstrumenty.ru",
+      "domain:vtb.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbstatic.net",
+      "domain:wildberries.by",
+      "domain:wildberries.ru",
+      "domain:wink.ru",
+      "domain:x5.ru",
+      "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
+      "domain:ya.ru",
+      "domain:yandex.com",
+      "domain:yandex.net",
+      "domain:yandex.ru",
+      "domain:yandexcloud.net",
+      "domain:yandexcloud.ru",
+      "domain:yappy.ru",
+      "domain:yastatic.net",
+      "domain:zarplata.ru",
+      "domain:zvuk-b2b.com",
+      "domain:zvuk.com",
+      "full:a.auth-nsdi.ru",
+      "full:a.res-nsdi.ru",
+      "full:b.auth-nsdi.ru",
+      "full:b.res-nsdi.ru",
+      "full:m.47news.ru",
+      "full:moskva.taximaxim.ru",
+      "full:myschool.mosreg.ru",
+      "full:pic.rutubelist.ru",
+      "full:r0.mradx.net",
+      "full:receive-sentry.lmru.tech",
+      "full:school.mos.ru",
+      "full:st-ok.cdn-vk.ru",
+      "full:st.okcdn.ru",
+      "full:wink.rt.ru",
+      "full:ws-api.oneme.ru",
+      "full:www.cikrf.ru"
+     ],
+     "outboundTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "static.re-all.app",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "ws",
+     "wsSettings": {
+      "path": "/v1/data/sync/",
+      "host": "static.re-all.app",
+      "headers": {
+       "X-Whitelist-Header": "2398c250-f872-11f1-bad0-fb8980e36b22"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "static.re-all.app",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   }
+  ],
+  "remarks": "🇸🇴 🏳 Обход №2"
+ },
+ {
+  "dns": {
+   "servers": [
+    {
+     "port": 53,
+     "address": "77.88.8.8",
+     "domains": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.рф$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:vk.com",
+      "domain:userapi.com",
+      "domain:mycdn.me",
+      "domain:my.com",
+      "domain:mradx.net",
+      "domain:yandex.net",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net"
+     ],
+     "skipFallback": true
+    },
+    "https://1.1.1.1/dns-query",
+    "1.1.1.1"
+   ],
+   "disableCache": false,
+   "queryStrategy": "UseIPv4"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:^(?:pptest|sun[0-9]+-[0-9]+)\\.userapi\\.com$",
+      "domain:21-school.ru",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tech",
+      "domain:2gis.tj",
+      "domain:2gis.uz",
+      "domain:2x2tv.ru",
+      "domain:5ka.ru",
+      "domain:accesspoint.uz",
+      "domain:afisha.ru",
+      "domain:alfabank.ru",
+      "domain:auto.ru",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:beru.ru",
+      "domain:chizhik.ru",
+      "domain:cian.ru",
+      "domain:citydrive.ru",
+      "domain:cloud.ru",
+      "domain:cloudru.cn",
+      "domain:cplsb.ru",
+      "domain:ctc.ru",
+      "domain:digitalaccess.ru",
+      "domain:domashny.ru",
+      "domain:dzen.ru",
+      "domain:eaptechka.online",
+      "domain:eapteka.ru",
+      "domain:friday.ru",
+      "domain:gazeta.ru",
+      "domain:getsynapse.io",
+      "domain:giga.chat",
+      "domain:gismeteo.com",
+      "domain:gismeteo.ru",
+      "domain:gitverse.ru",
+      "domain:gosuslugi.ru",
+      "domain:gov.ru",
+      "domain:government.ru",
+      "domain:gpmd.ru",
+      "domain:gu-st.ru",
+      "domain:headhunter.ru",
+      "domain:hh.ru",
+      "domain:id.ru",
+      "domain:ivi.ru",
+      "domain:izbirkom.ru",
+      "domain:jivo.chat",
+      "domain:jivo.ru",
+      "domain:jivochat.co.in",
+      "domain:jivochat.co.za",
+      "domain:jivochat.com",
+      "domain:jivochat.com.br",
+      "domain:jivochat.com.co",
+      "domain:jivochat.com.pe",
+      "domain:jivochat.com.tr",
+      "domain:jivochat.de",
+      "domain:jivochat.es",
+      "domain:jivochat.ng",
+      "domain:jivochat.ru",
+      "domain:jivosite.com",
+      "domain:jivosite.ru",
+      "domain:kinopoisk.ru",
+      "domain:kion.ru",
+      "domain:kp.ru",
+      "domain:kremlin.ru",
+      "domain:kuper.ru",
+      "domain:lamoda.ru",
+      "domain:lemanapro.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:litres.ru",
+      "domain:magnit-market.ru",
+      "domain:magnit.ru",
+      "domain:mail.ru",
+      "domain:max.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:mts-tv.ru",
+      "domain:mts.ru",
+      "domain:neon.click",
+      "domain:ntv.ru",
+      "domain:ok.ru",
+      "domain:okko.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okkoapi.tv",
+      "domain:otello.ru",
+      "domain:ottplay.ru",
+      "domain:ozon.ru",
+      "domain:ozone.ru",
+      "domain:payecom.ru",
+      "domain:perekrestok.ru",
+      "domain:platiecom.ru",
+      "domain:playfamily.ru",
+      "domain:pochta.ru",
+      "domain:premier.one",
+      "domain:pyaterochka.ru",
+      "domain:rambler.ru",
+      "domain:rbc.ru",
+      "domain:restnproducts.ru",
+      "domain:rutube.ru",
+      "domain:rzd.ru",
+      "domain:samokat.ru",
+      "domain:sbrf.ru",
+      "domain:spasibo.digital",
+      "domain:spasibo.market",
+      "domain:spasibobonus.ru",
+      "domain:spasibosb.ru",
+      "domain:t2.ru",
+      "domain:tnt-online.ru",
+      "domain:tutu.ru",
+      "domain:vi.ru",
+      "domain:vk-portal.net",
+      "domain:vk.com",
+      "domain:vk.ru",
+      "domain:vkusvill.ru",
+      "domain:vseinstrumenty.ru",
+      "domain:vtb.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbstatic.net",
+      "domain:wildberries.by",
+      "domain:wildberries.ru",
+      "domain:wink.ru",
+      "domain:x5.ru",
+      "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
+      "domain:ya.ru",
+      "domain:yandex.com",
+      "domain:yandex.net",
+      "domain:yandex.ru",
+      "domain:yandexcloud.net",
+      "domain:yandexcloud.ru",
+      "domain:yappy.ru",
+      "domain:yastatic.net",
+      "domain:zarplata.ru",
+      "domain:zvuk-b2b.com",
+      "domain:zvuk.com",
+      "full:a.auth-nsdi.ru",
+      "full:a.res-nsdi.ru",
+      "full:b.auth-nsdi.ru",
+      "full:b.res-nsdi.ru",
+      "full:m.47news.ru",
+      "full:moskva.taximaxim.ru",
+      "full:myschool.mosreg.ru",
+      "full:pic.rutubelist.ru",
+      "full:r0.mradx.net",
+      "full:receive-sentry.lmru.tech",
+      "full:school.mos.ru",
+      "full:st-ok.cdn-vk.ru",
+      "full:st.okcdn.ru",
+      "full:wink.rt.ru",
+      "full:ws-api.oneme.ru",
+      "full:www.cikrf.ru"
+     ],
+     "outboundTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "91.215.42.63",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "xhttp",
+     "xhttpSettings": {
+      "mode": "packet-up",
+      "host": "me.nehtar.ru",
+      "path": "/api/users/loadChunk/",
+      "extra": {
+       "xmux": {
+        "cMaxLifetimeMs": 0,
+        "cMaxReuseTimes": "36-96",
+        "maxConcurrency": "8-32",
+        "maxConnections": 0,
+        "hMaxRequestTimes": "320-640",
+        "hMaxReusableSecs": "720-1800"
+       },
+       "seqKey": "id",
+       "headers": {
+        "X-Whitelist-Header": "d1592b00-bf65-11f1-8430-49e5fe8cad53"
+       },
+       "sessionKey": "auth",
+       "noSSEHeader": true,
+       "xPaddingKey": "xss",
+       "seqPlacement": "query",
+       "sessionIDKey": "auth",
+       "uplinkDataKey": "X-Ver",
+       "xPaddingBytes": "100-1000",
+       "sessionIDTable": "alphabet",
+       "xPaddingHeader": "api_v1",
+       "xPaddingMethod": "tokenish",
+       "sessionIDLength": "20",
+       "sessionPlacement": "query",
+       "uplinkHTTPMethod": "GET",
+       "xPaddingObfsMode": true,
+       "xPaddingPlacement": "query",
+       "sessionIDPlacement": "query",
+       "uplinkDataPlacement": "body",
+       "scStreamUpServerSecs": "20-80"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "me.nehtar.ru",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   }
+  ],
+  "remarks": "🇸🇴 🏳 Обход №3"
+ },
+ {
+  "dns": {
+   "servers": [
+    {
+     "port": 53,
+     "address": "77.88.8.8",
+     "domains": [
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.рф$",
+      "regexp:.*\\.xn--p1ai$",
+      "domain:vk.com",
+      "domain:userapi.com",
+      "domain:mycdn.me",
+      "domain:my.com",
+      "domain:mradx.net",
+      "domain:yandex.net",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net"
+     ],
+     "skipFallback": true
+    },
+    "https://1.1.1.1/dns-query",
+    "1.1.1.1"
+   ],
+   "disableCache": false,
+   "queryStrategy": "UseIPv4"
+  },
+  "policy": {
+   "levels": {
+    "0": {
+     "connIdle": 300,
+     "handshake": 4
+    }
+   }
+  },
+  "routing": {
+   "rules": [
+    {
+     "protocol": [
+      "bittorrent"
+     ],
+     "outboundTag": "direct"
+    },
+    {
+     "type": "field",
+     "domain": [
+      "regexp:^(?:pptest|sun[0-9]+-[0-9]+)\\.userapi\\.com$",
+      "domain:21-school.ru",
+      "domain:2gis.ae",
+      "domain:2gis.am",
+      "domain:2gis.az",
+      "domain:2gis.by",
+      "domain:2gis.com",
+      "domain:2gis.com.cy",
+      "domain:2gis.cz",
+      "domain:2gis.ge",
+      "domain:2gis.kg",
+      "domain:2gis.kz",
+      "domain:2gis.ru",
+      "domain:2gis.tech",
+      "domain:2gis.tj",
+      "domain:2gis.uz",
+      "domain:2x2tv.ru",
+      "domain:5ka.ru",
+      "domain:accesspoint.uz",
+      "domain:afisha.ru",
+      "domain:alfabank.ru",
+      "domain:auto.ru",
+      "domain:avito.ru",
+      "domain:avito.st",
+      "domain:beru.ru",
+      "domain:chizhik.ru",
+      "domain:cian.ru",
+      "domain:citydrive.ru",
+      "domain:cloud.ru",
+      "domain:cloudru.cn",
+      "domain:cplsb.ru",
+      "domain:ctc.ru",
+      "domain:digitalaccess.ru",
+      "domain:domashny.ru",
+      "domain:dzen.ru",
+      "domain:eaptechka.online",
+      "domain:eapteka.ru",
+      "domain:friday.ru",
+      "domain:gazeta.ru",
+      "domain:getsynapse.io",
+      "domain:giga.chat",
+      "domain:gismeteo.com",
+      "domain:gismeteo.ru",
+      "domain:gitverse.ru",
+      "domain:gosuslugi.ru",
+      "domain:gov.ru",
+      "domain:government.ru",
+      "domain:gpmd.ru",
+      "domain:gu-st.ru",
+      "domain:headhunter.ru",
+      "domain:hh.ru",
+      "domain:id.ru",
+      "domain:ivi.ru",
+      "domain:izbirkom.ru",
+      "domain:jivo.chat",
+      "domain:jivo.ru",
+      "domain:jivochat.co.in",
+      "domain:jivochat.co.za",
+      "domain:jivochat.com",
+      "domain:jivochat.com.br",
+      "domain:jivochat.com.co",
+      "domain:jivochat.com.pe",
+      "domain:jivochat.com.tr",
+      "domain:jivochat.de",
+      "domain:jivochat.es",
+      "domain:jivochat.ng",
+      "domain:jivochat.ru",
+      "domain:jivosite.com",
+      "domain:jivosite.ru",
+      "domain:kinopoisk.ru",
+      "domain:kion.ru",
+      "domain:kp.ru",
+      "domain:kremlin.ru",
+      "domain:kuper.ru",
+      "domain:lamoda.ru",
+      "domain:lemanapro.ru",
+      "domain:lenta.com",
+      "domain:lenta.ru",
+      "domain:litres.ru",
+      "domain:magnit-market.ru",
+      "domain:magnit.ru",
+      "domain:mail.ru",
+      "domain:max.ru",
+      "domain:megamarket.ru",
+      "domain:megamarket.tech",
+      "domain:mts-tv.ru",
+      "domain:mts.ru",
+      "domain:neon.click",
+      "domain:ntv.ru",
+      "domain:ok.ru",
+      "domain:okko.ru",
+      "domain:okko.sport",
+      "domain:okko.tv",
+      "domain:okkoapi.tv",
+      "domain:otello.ru",
+      "domain:ottplay.ru",
+      "domain:ozon.ru",
+      "domain:ozone.ru",
+      "domain:payecom.ru",
+      "domain:perekrestok.ru",
+      "domain:platiecom.ru",
+      "domain:playfamily.ru",
+      "domain:pochta.ru",
+      "domain:premier.one",
+      "domain:pyaterochka.ru",
+      "domain:rambler.ru",
+      "domain:rbc.ru",
+      "domain:restnproducts.ru",
+      "domain:rutube.ru",
+      "domain:rzd.ru",
+      "domain:samokat.ru",
+      "domain:sbrf.ru",
+      "domain:spasibo.digital",
+      "domain:spasibo.market",
+      "domain:spasibobonus.ru",
+      "domain:spasibosb.ru",
+      "domain:t2.ru",
+      "domain:tnt-online.ru",
+      "domain:tutu.ru",
+      "domain:vi.ru",
+      "domain:vk-portal.net",
+      "domain:vk.com",
+      "domain:vk.ru",
+      "domain:vkusvill.ru",
+      "domain:vseinstrumenty.ru",
+      "domain:vtb.ru",
+      "domain:wb.ru",
+      "domain:wbbasket.ru",
+      "domain:wbstatic.net",
+      "domain:wildberries.by",
+      "domain:wildberries.ru",
+      "domain:wink.ru",
+      "domain:x5.ru",
+      "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
+      "domain:ya.ru",
+      "domain:yandex.com",
+      "domain:yandex.net",
+      "domain:yandex.ru",
+      "domain:yandexcloud.net",
+      "domain:yandexcloud.ru",
+      "domain:yappy.ru",
+      "domain:yastatic.net",
+      "domain:zarplata.ru",
+      "domain:zvuk-b2b.com",
+      "domain:zvuk.com",
+      "full:a.auth-nsdi.ru",
+      "full:a.res-nsdi.ru",
+      "full:b.auth-nsdi.ru",
+      "full:b.res-nsdi.ru",
+      "full:m.47news.ru",
+      "full:moskva.taximaxim.ru",
+      "full:myschool.mosreg.ru",
+      "full:pic.rutubelist.ru",
+      "full:r0.mradx.net",
+      "full:receive-sentry.lmru.tech",
+      "full:school.mos.ru",
+      "full:st-ok.cdn-vk.ru",
+      "full:st.okcdn.ru",
+      "full:wink.rt.ru",
+      "full:ws-api.oneme.ru",
+      "full:www.cikrf.ru"
+     ],
+     "outboundTag": "direct"
+    }
+   ],
+   "domainMatcher": "hybrid",
+   "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "udp": true,
+     "auth": "noauth"
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   },
+   {
+    "tag": "http",
+    "port": 10809,
+    "listen": "127.0.0.1",
+    "protocol": "http",
+    "settings": {
+     "allowTransparent": false
+    },
+    "sniffing": {
+     "enabled": true,
+     "routeOnly": false,
+     "destOverride": [
+      "http",
+      "tls",
+      "quic"
+     ]
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "vless",
+    "settings": {
+     "vnext": [
+      {
+       "address": "static.re-all.app",
+       "port": 443,
+       "users": [
+        {
+         "id": "c4b2a912-a5c5-4148-b8ef-4238cd74a075",
+         "encryption": "none",
+         "flow": ""
+        }
+       ]
+      }
+     ]
+    },
+    "streamSettings": {
+     "network": "xhttp",
+     "xhttpSettings": {
+      "mode": "packet-up",
+      "host": "static.re-all.app",
+      "path": "/api/users/loadChunk/",
+      "extra": {
+       "xmux": {
+        "cMaxLifetimeMs": 0,
+        "cMaxReuseTimes": "36-96",
+        "maxConcurrency": "8-32",
+        "maxConnections": 0,
+        "hMaxRequestTimes": "320-640",
+        "hMaxReusableSecs": "720-1800"
+       },
+       "seqKey": "id",
+       "headers": {
+        "X-Whitelist-Header": "2398c250-f872-11f1-bad0-fb8980e36b22"
+       },
+       "sessionKey": "auth",
+       "noSSEHeader": true,
+       "xPaddingKey": "xss",
+       "seqPlacement": "query",
+       "sessionIDKey": "auth",
+       "uplinkDataKey": "X-Ver",
+       "xPaddingBytes": "100-1000",
+       "sessionIDTable": "alphabet",
+       "xPaddingHeader": "api_v1",
+       "xPaddingMethod": "tokenish",
+       "sessionIDLength": "20",
+       "sessionPlacement": "query",
+       "uplinkHTTPMethod": "GET",
+       "xPaddingObfsMode": true,
+       "xPaddingPlacement": "query",
+       "sessionIDPlacement": "query",
+       "uplinkDataPlacement": "body",
+       "scStreamUpServerSecs": "20-80"
+      }
+     },
+     "security": "tls",
+     "tlsSettings": {
+      "serverName": "static.re-all.app",
+      "enableSessionResumption": false,
+      "fingerprint": "firefox",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ]
+     }
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom"
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole"
+   }
+  ],
+  "remarks": "🇸🇴 🏳 Обход №4"
+ }
+]
